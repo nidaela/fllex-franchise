@@ -28,6 +28,20 @@ body {
   background-color: #f8fafc; /* bg-slate-50 */
 }
 
+/* ===== Embla Carousel ===== */
+.embla {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+}
+
+.embla__slide {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
 /* ===== Banner de marcas (namespaced) ===== */
 .gm-brands {
   position: relative;
@@ -57,10 +71,19 @@ body {
   animation-play-state: paused;
 }
 
+/* Pausa en hover/focus para ser usable */
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
 /* Respeto a reduce-motion */
 @media (prefers-reduced-motion: reduce) {
   .gm-brands .animate-marquee {
     animation: none;
+  }
+  .marquee-track {
+    animation: none !important;
   }
 }
 

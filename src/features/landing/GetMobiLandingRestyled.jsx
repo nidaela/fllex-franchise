@@ -1,6 +1,7 @@
 import React from "react";
 import BrandsTicker from "./components/BrandsTicker";
 import FAQ from "./components/FAQ";
+import HowItWorksSlider from "./components/HowItWorksSlider";
 
 const Container = ({ className = "", children }) => (
   <div className={`mx-auto max-w-6xl px-4 md:px-6 ${className}`}>{children}</div>
@@ -182,42 +183,8 @@ export default function GetMobiLandingRestyled() {
             <p className="mt-2 text-center text-slate-600">
               Easy & seamless — Tailor made for smooth and fast checkout
             </p>
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              <Card className="p-5">
-                <div className="text-slate-900 font-semibold">Define Your Needs</div>
-                <p className="mt-2 text-sm text-slate-600">
-                  Choose your preferred brands and device models. Set the specifications and
-                  quantities that align with your business goals
-                </p>
-              </Card>
-              <Card className="p-5">
-                <div className="text-slate-900 font-semibold">Customize Your Device Management</div>
-                <p className="mt-2 text-sm text-slate-600">
-                  Select the device lock solutions that best meet your operational requirements
-                </p>
-              </Card>
-              <Card className="p-5">
-                <div className="text-slate-900 font-semibold">Register Devices</div>
-                <p className="mt-2 text-sm text-slate-600">
-                  Put device's codes in our platform to insure seamless and zero touch activation in
-                  our system
-                </p>
-              </Card>
-            </div>
-            <div className="mt-5 grid gap-5 md:grid-cols-2">
-              <Card className="p-5">
-                <div className="text-slate-900 font-semibold">Receive Confirmation</div>
-                <p className="mt-2 text-sm text-slate-600">
-                  Once your devices are approved by our software, you'll receive confirmation
-                </p>
-              </Card>
-              <Card className="p-5">
-                <div className="text-slate-900 font-semibold">Launch in One Week</div>
-                <p className="mt-2 text-sm text-slate-600">
-                  Within a week, your devices are fully operational, enabling you to launch and
-                  scale according to your business plan
-                </p>
-              </Card>
+            <div className="mt-8">
+              <HowItWorksSlider />
             </div>
           </Card>
         </Container>

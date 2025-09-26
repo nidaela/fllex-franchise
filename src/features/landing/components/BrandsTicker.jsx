@@ -13,19 +13,19 @@ import {
 // BrandItem component with fallback SVG support
 function BrandItem({ name, Icon, fallbackSrc }) {
   return (
-    <li className="group flex h-12 items-center justify-center px-6">
+    <li className="group flex items-center justify-center">
       <span className="sr-only">{name}</span>
       {Icon ? (
         <Icon
-          aria-hidden="true"
-          className="brand-icon h-7 w-[90px] transition-colors duration-200"
+          aria-label={name}
+          className="h-7 w-auto sm:h-8 md:h-10 lg:h-12 xl:h-14 text-slate-500 hover:text-slate-700 transition-colors"
+          role="img"
         />
       ) : (
         <img
           src={fallbackSrc}
-          alt=""
-          aria-hidden="true"
-          className="h-7 w-[90px] object-contain opacity-80 transition-opacity duration-200 group-hover:opacity-100"
+          alt={name}
+          className="h-7 sm:h-8 md:h-10 lg:h-12 xl:h-14 w-auto object-contain opacity-80 transition-opacity duration-200 group-hover:opacity-100"
           loading="lazy"
           decoding="async"
         />
@@ -54,27 +54,45 @@ export default function BrandsTicker() {
   const items = Array.isArray(BRANDS) ? BRANDS : [];
 
   return (
-    <section className="gm-brands mx-auto max-w-7xl px-4">
-      <h3 className="mb-6 text-center text-sm font-semibold text-slate-500">Supported brands</h3>
+    <section
+      id="brands"
+      aria-labelledby="brands-title"
+      className="w-full overflow-hidden py-10 sm:py-12 md:py-16 bg-transparent"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h3
+          id="brands-title"
+          className="text-center font-semibold tracking-tight text-slate-800/90
+                     text-xl sm:text-2xl md:text-3xl"
+        >
+          Supported brands
+        </h3>
 
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/70 py-6 mask-fade-x">
-        <div className="flex w-[200%] animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
-          {[0, 1].map(dup => (
-            <ul
-              key={dup}
-              className="flex w-1/2 shrink-0 items-center justify-evenly"
-              aria-hidden={dup === 1 ? "true" : "false"}
-            >
-              {items.map(({ name, Icon, fallbackSrc }) => (
-                <BrandItem
-                  key={`${dup}-${name}`}
-                  name={name}
-                  Icon={Icon}
-                  fallbackSrc={fallbackSrc}
-                />
-              ))}
-            </ul>
-          ))}
+        {/* track del carrusel */}
+        <div
+          className="relative mt-8 sm:mt-10"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Supported brands logos"
+        >
+          <div className="flex w-[200%] animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
+            {[0, 1].map(dup => (
+              <ul
+                key={dup}
+                className="flex w-1/2 shrink-0 items-center gap-8 sm:gap-10 md:gap-12 lg:gap-14"
+                aria-hidden={dup === 1 ? "true" : "false"}
+              >
+                {items.map(({ name, Icon, fallbackSrc }) => (
+                  <BrandItem
+                    key={`${dup}-${name}`}
+                    name={name}
+                    Icon={Icon}
+                    fallbackSrc={fallbackSrc}
+                  />
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
     </section>
