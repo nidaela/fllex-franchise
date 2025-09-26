@@ -2,6 +2,7 @@ import React from "react";
 import globe1xWebp from "@/assets/globe/globe-visual@1x.webp";
 import globe2xWebp from "@/assets/globe/globe-visual@2x.webp";
 import globe1xPng from "@/assets/globe/globe-visual@1x.png";
+import BrandsTicker from "./components/BrandsTicker";
 // Removed imports for debugging
 
 // Fallback SVG inline (data URI) por si todo lo demás falla
@@ -103,53 +104,7 @@ export default function GetMobiLandingRestyled() {
       </section>
 
       {/* SUPPORTED BRANDS */}
-      <section className="pb-6 max-w-7xl mx-auto px-4">
-        <h3 className="mb-6 text-center text-sm font-semibold text-slate-500">Supported brands</h3>
-        <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/70 py-6">
-          <div className="brand-marquee flex w-[200%]">
-            <div className="flex w-1/2 shrink-0 items-center justify-evenly">
-              {[
-                "vivo",
-                "HUAWEI",
-                "HONOR",
-                "NOKIA",
-                "OPPO",
-                "SAMSUNG",
-                "Apple",
-                "Infinix",
-                "TECNO",
-                "Xiaomi",
-                "realme",
-                "Lenovo",
-              ].map(brand => (
-                <div key={brand} className="flex h-12 items-center justify-center px-6">
-                  <span className="text-lg font-bold text-slate-500">{brand.charAt(0)}</span>
-                </div>
-              ))}
-            </div>
-            <div className="flex w-1/2 shrink-0 items-center justify-evenly">
-              {[
-                "vivo",
-                "HUAWEI",
-                "HONOR",
-                "NOKIA",
-                "OPPO",
-                "SAMSUNG",
-                "Apple",
-                "Infinix",
-                "TECNO",
-                "Xiaomi",
-                "realme",
-                "Lenovo",
-              ].map(brand => (
-                <div key={`dup-${brand}`} className="flex h-12 items-center justify-center px-6">
-                  <span className="text-lg font-bold text-slate-500">{brand.charAt(0)}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <BrandsTicker />
 
       {/* BENEFITS INTRO */}
       <section className="pb-4">
