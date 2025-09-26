@@ -33,21 +33,31 @@ const Ghost = ({ href = "#", children }) => (
 );
 
 const FeatureTile = ({ title, text, icon }) => (
-  <Card className="p-6 md:p-8 h-full flex flex-col">
-    <header className="flex items-start gap-3 md:gap-4">
-      <img
-        src={icon}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        width="56"
-        height="56"
-        className="h-12 w-12 md:h-14 md:w-14 shrink-0 select-none pointer-events-none"
-      />
-      <h4 className="text-xl md:text-2xl font-semibold text-slate-900">{title}</h4>
-    </header>
-    <p className="mt-3 md:mt-4 text-sm text-slate-600">{text}</p>
+  <Card className="p-6 md:p-8 h-full">
+    <div className="grid grid-cols-[112px_1fr] md:grid-cols-[140px_1fr] gap-4 md:gap-6 items-center">
+      {/* Columna: Ilustración grande */}
+      <div className="self-stretch flex items-center justify-center py-2">
+        <img
+          src={icon}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          width="280"
+          height="280"
+          sizes="(min-width: 1024px) 140px, 112px"
+          className="h-full max-h-[180px] md:max-h-[220px] lg:max-h-[240px] w-auto object-contain select-none pointer-events-none"
+        />
+      </div>
+
+      {/* Columna: Título + contenido */}
+      <div>
+        <h3 className="text-2xl md:text-[28px] font-semibold leading-tight text-slate-900">
+          {title}
+        </h3>
+        <p className="mt-3 md:mt-4 text-slate-600">{text}</p>
+      </div>
+    </div>
   </Card>
 );
 
