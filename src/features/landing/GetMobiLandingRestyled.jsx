@@ -32,10 +32,22 @@ const Ghost = ({ href = "#", children }) => (
   </a>
 );
 
-const FeatureTile = ({ title, text }) => (
+const FeatureTile = ({ title, text, icon }) => (
   <Card className="p-6 md:p-8 h-full flex flex-col">
-    <h4 className="text-xl font-semibold text-slate-900">{title}</h4>
-    <p className="mt-2 text-sm text-slate-600">{text}</p>
+    <header className="flex items-start gap-3 md:gap-4">
+      <img
+        src={icon}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        width="56"
+        height="56"
+        className="h-12 w-12 md:h-14 md:w-14 shrink-0 select-none pointer-events-none"
+      />
+      <h4 className="text-xl md:text-2xl font-semibold text-slate-900">{title}</h4>
+    </header>
+    <p className="mt-3 md:mt-4 text-sm text-slate-600">{text}</p>
   </Card>
 );
 
@@ -90,18 +102,22 @@ export default function GetMobiLandingRestyled() {
             <FeatureTile
               title="All Brands Supported"
               text="Fully compatible with all major brands and systems, ensuring seamless integration"
+              icon="/images/supported-brands.svg"
             />
             <FeatureTile
               title="Zero Touch Enrollment"
               text="Set up devices remotely without opening the box – no need to physically touch the phone ever again, smartphone management has never been so simple"
+              icon="/images/zero-touch-enrollment.svg"
             />
             <FeatureTile
               title="Full-Service Solution"
               text="GetMobi provides a complete platform for managing devices, offering all the tools and support needed for seamless integration and smooth operations"
+              icon="/images/full-service-solution.svg"
             />
             <FeatureTile
               title="API & Web-interface"
               text="Powerful API for deep integration and an intuitive web interface for effortless manual control — flexibility made simple"
+              icon="/images/api-web-interface.svg"
             />
           </div>
         </Container>
