@@ -34,7 +34,19 @@ const Ghost = ({ href = "#", children }) => (
 
 const FeatureTile = ({ title, text, icon, id }) => (
   <div
-    className="benefit-card rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow p-6 md:p-8 lg:p-10"
+    className="
+      benefit-card rounded-2xl border border-slate-200 bg-white/95
+      shadow-sm
+      transition
+      duration-200 ease-out
+      will-change-transform
+      motion-reduce:transition-none
+      hover:border-indigo-400/60 hover:shadow-lg
+      hover:bg-white
+      motion-safe:hover:scale-[1.01] motion-safe:hover:-translate-y-0.5
+      focus-within:border-indigo-500/60 focus-within:shadow-lg
+      p-6 md:p-8 lg:p-10
+    "
     role="region"
     aria-labelledby={id}
   >

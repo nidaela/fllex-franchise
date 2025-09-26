@@ -72,3 +72,20 @@ body {
 .gm-brands .brand-icon:hover {
   color: rgb(51 65 85); /* slate-700 */
 }
+
+/* ===== Benefit Cards Accessibility ===== */
+/* Desactiva transformaciones si el usuario prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .benefit-card {
+    transform: none !important;
+  }
+}
+
+/* Evita efectos hover en dispositivos sin hover */
+@media (hover: none) {
+  .benefit-card:hover {
+    transform: none !important;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); /* shadow-sm */
+    border-color: rgb(226 232 240); /* slate-200 */
+  }
+}
