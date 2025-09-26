@@ -76,8 +76,10 @@ body {
 /* ===== Benefit Cards Accessibility ===== */
 /* Desactiva transformaciones si el usuario prefiere menos movimiento */
 @media (prefers-reduced-motion: reduce) {
-  .benefit-card {
+  .benefit-card,
+  .feature-card {
     transform: none !important;
+    transition: none !important;
   }
 }
 
@@ -88,4 +90,92 @@ body {
     box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); /* shadow-sm */
     border-color: rgb(226 232 240); /* slate-200 */
   }
+}
+
+/* ===== Benefit Cards Specific Styles ===== */
+/* Scoped image sizing for benefit cards only */
+.benefit-card img {
+  height: auto;
+  width: auto;
+  object-fit: contain;
+}
+
+.benefit-card .benefit-illustration {
+  height: 6rem;
+  width: 6rem;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .benefit-card .benefit-illustration {
+    height: 7rem;
+    width: 7rem;
+  }
+}
+
+/* ===== Benefit Icons - Discover the Benefits Section ===== */
+/* Íconos de las tarjetas "Discover the Benefits of GetMobi" */
+.benefit-card .benefit-icon {
+  /* Rompe límites anteriores si existieran */
+  max-height: none !important;
+  height: auto !important;
+  width: auto !important;
+
+  /* Tamaño responsive (más notorio que antes) */
+  height: clamp(80px, 14vh, 160px) !important;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+
+  /* Separación con el texto */
+  margin-inline-end: 1.5rem; /* 24px */
+
+  /* Nitidez y suavizado */
+  image-rendering: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .benefit-card .benefit-icon {
+    height: clamp(112px, 18vh, 200px) !important;
+    margin-inline-end: 2rem; /* 32px */
+  }
+}
+
+/* Si existe una clase anterior que limitaba el alto, neutralízala */
+.benefit-card .benefit-illustration {
+  max-height: none !important;
+  height: auto !important;
+}
+
+/* Fallback para máxima especificidad */
+.benefit-icon {
+  max-height: none !important;
+  height: clamp(80px, 14vh, 160px) !important;
+  width: auto !important;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin-inline-end: 1.5rem;
+  image-rendering: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .benefit-icon {
+    height: clamp(112px, 18vh, 200px) !important;
+    margin-inline-end: 2rem;
+  }
+}
+
+/* Respeta modo alto-contraste si aplica (no tocamos colores aquí) */
+/* No animamos nada; accesible por defecto */
+
+/* Focus states for accessibility */
+.feature-card:focus-within {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6); /* indigo-500 */
+  outline: none;
+}
+
+.benefit-card:focus-within {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6); /* indigo-500 */
+  outline: none;
 }

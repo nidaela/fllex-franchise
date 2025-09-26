@@ -32,7 +32,7 @@ const Ghost = ({ href = "#", children }) => (
   </a>
 );
 
-const FeatureTile = ({ title, text, icon, id }) => (
+const BenefitTile = ({ title, text, icon, id, iconAlt = "" }) => (
   <div
     className="
       benefit-card rounded-2xl border border-slate-200 bg-white/95
@@ -55,14 +55,11 @@ const FeatureTile = ({ title, text, icon, id }) => (
       <div className="order-1 md:order-none self-stretch flex items-center justify-center py-2">
         <img
           src={icon}
-          alt=""
-          aria-hidden="true"
+          alt={iconAlt}
+          aria-hidden={!iconAlt}
           loading="lazy"
           decoding="async"
-          width="320"
-          height="320"
-          sizes="(min-width: 1024px) 180px, (min-width: 768px) 150px, 100vw"
-          className="h-full max-h-[180px] md:max-h-[220px] lg:max-h-[240px] w-auto object-contain select-none pointer-events-none"
+          className="benefit-icon select-none pointer-events-none"
         />
       </div>
 
@@ -75,6 +72,24 @@ const FeatureTile = ({ title, text, icon, id }) => (
       </div>
     </div>
   </div>
+);
+
+const FeatureTile = ({ title, text, id }) => (
+  <article
+    className="
+      feature-card rounded-2xl border border-slate-200 bg-white/95 shadow-sm
+      p-6 md:p-7 flex flex-col gap-3
+      transition-colors duration-200 ease-out
+      hover:border-indigo-300/60 focus-within:border-indigo-500/60
+    "
+    role="region"
+    aria-labelledby={id}
+  >
+    <h3 id={id} className="text-xl font-semibold text-slate-900">
+      {title}
+    </h3>
+    <p className="text-slate-600 leading-relaxed">{text}</p>
+  </article>
 );
 
 export default function GetMobiLandingRestyled() {
@@ -125,29 +140,33 @@ export default function GetMobiLandingRestyled() {
       <section id="benefits" className="pb-10">
         <div className="container mx-auto px-4 md:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
-            <FeatureTile
+            <BenefitTile
               title="All Brands Supported"
               text="Fully compatible with all major brands and systems, ensuring seamless integration"
               icon="/images/supported-brands.svg"
               id="benefit-all-brands-title"
+              iconAlt="Supported smartphone brands icon"
             />
-            <FeatureTile
+            <BenefitTile
               title="Zero Touch Enrollment"
               text="Set up devices remotely without opening the box – no need to physically touch the phone ever again, smartphone management has never been so simple"
               icon="/images/zero-touch-enrollment.svg"
               id="benefit-zero-touch-title"
+              iconAlt="Zero-touch enrollment icon"
             />
-            <FeatureTile
+            <BenefitTile
               title="Full-Service Solution"
               text="GetMobi provides a complete platform for managing devices, offering all the tools and support needed for seamless integration and smooth operations"
               icon="/images/full-service-solution.svg"
               id="benefit-full-service-title"
+              iconAlt="Full-service solution icon"
             />
-            <FeatureTile
+            <BenefitTile
               title="API & Web-interface"
               text="Powerful API for deep integration and an intuitive web interface for effortless manual control — flexibility made simple"
               icon="/images/api-web-interface.svg"
               id="benefit-api-title"
+              iconAlt="API and web interface icon"
             />
           </div>
         </div>
@@ -254,31 +273,35 @@ export default function GetMobiLandingRestyled() {
       </section>
 
       {/* FEATURES */}
-      <section className="pb-12">
+      <section aria-labelledby="features-title" className="pb-12">
         <Container className="text-center">
-          <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900">
+          <h3 id="features-title" className="text-3xl md:text-5xl font-extrabold text-slate-900">
             Features Built for Your Needs
           </h3>
           <p className="mt-2 text-slate-600">
             Discover how our features can empower your business with practical solutions tailored to
             real-world needs
           </p>
-          <div className="mt-6 grid gap-6 md:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             <FeatureTile
               title="Branded wallpapers"
               text="Make your mark with custom wallpapers that keep your brand visible on every locked device"
+              id="feature-branded-wallpapers"
             />
             <FeatureTile
               title="On-demand Notifications"
               text="Deliver timely messages with on-demand notifications that engage users right on their locked screens"
+              id="feature-notifications"
             />
             <FeatureTile
               title="On-sim lock"
               text="Secure devices effortlessly with SIM-based locking, ensuring control even without internet access"
+              id="feature-sim-lock"
             />
             <FeatureTile
               title="Undeletable app"
               text="Guarantee presence with an undeletable app, keeping your essential features accessible and always on hand"
+              id="feature-undeletable-app"
             />
           </div>
           <div className="mt-6">
