@@ -3,6 +3,7 @@ import globe1xWebp from "@/assets/globe/globe-visual@1x.webp";
 import globe2xWebp from "@/assets/globe/globe-visual@2x.webp";
 import globe1xPng from "@/assets/globe/globe-visual@1x.png";
 import BrandsTicker from "./components/BrandsTicker";
+import FAQ from "./components/FAQ";
 // Removed imports for debugging
 
 // Fallback SVG inline (data URI) por si todo lo demás falla
@@ -64,13 +65,6 @@ const FeatureTile = ({ title, text }) => (
   <Card className="p-6 md:p-8 h-full flex flex-col">
     <h4 className="text-xl font-semibold text-slate-900">{title}</h4>
     <p className="mt-2 text-sm text-slate-600">{text}</p>
-  </Card>
-);
-
-const FAQItem = ({ q }) => (
-  <Card className="p-5 flex items-center justify-between">
-    <span className="text-slate-900 font-medium">{q}</span>
-    <span className="text-slate-400 text-xl">+</span>
   </Card>
 );
 
@@ -301,20 +295,7 @@ export default function GetMobiLandingRestyled() {
       {/* FAQ */}
       <section id="faq" className="pb-12">
         <Container>
-          <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900 text-center">
-            Frequently Asked Questions
-          </h3>
-          <div className="mt-8 grid gap-3">
-            {[
-              "Which brands do you support?",
-              "How does zero-touch enrollment feature work?",
-              "Can solutions be customized for my business needs?",
-              "What internet connection should be on the device so that it'll be enrolled?",
-              "How efficient is your solution?",
-            ].map((q, i) => (
-              <FAQItem key={i} q={q} />
-            ))}
-          </div>
+          <FAQ />
         </Container>
       </section>
 
