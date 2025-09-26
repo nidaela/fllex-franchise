@@ -32,33 +32,37 @@ const Ghost = ({ href = "#", children }) => (
   </a>
 );
 
-const FeatureTile = ({ title, text, icon }) => (
-  <Card className="p-6 md:p-8 h-full">
-    <div className="grid grid-cols-[112px_1fr] md:grid-cols-[140px_1fr] gap-4 md:gap-6 items-center">
-      {/* Columna: Ilustración grande */}
-      <div className="self-stretch flex items-center justify-center py-2">
+const FeatureTile = ({ title, text, icon, id }) => (
+  <div
+    className="benefit-card rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow p-6 md:p-8 lg:p-10"
+    role="region"
+    aria-labelledby={id}
+  >
+    <div className="grid items-center gap-5 md:gap-6 lg:gap-8 grid-cols-1 md:grid-cols-[150px_1fr] lg:grid-cols-[180px_1fr]">
+      {/* Columna imagen */}
+      <div className="order-1 md:order-none self-stretch flex items-center justify-center py-2">
         <img
           src={icon}
           alt=""
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          width="280"
-          height="280"
-          sizes="(min-width: 1024px) 140px, 112px"
+          width="320"
+          height="320"
+          sizes="(min-width: 1024px) 180px, (min-width: 768px) 150px, 100vw"
           className="h-full max-h-[180px] md:max-h-[220px] lg:max-h-[240px] w-auto object-contain select-none pointer-events-none"
         />
       </div>
 
-      {/* Columna: Título + contenido */}
-      <div>
-        <h3 className="text-2xl md:text-[28px] font-semibold leading-tight text-slate-900">
+      {/* Columna contenido */}
+      <div className="pe-4 md:pe-8 lg:pe-12 ps-1 md:ps-2">
+        <h3 id={id} className="text-2xl md:text-[28px] font-semibold leading-tight text-slate-900">
           {title}
         </h3>
         <p className="mt-3 md:mt-4 text-slate-600">{text}</p>
       </div>
     </div>
-  </Card>
+  </div>
 );
 
 export default function GetMobiLandingRestyled() {
@@ -106,31 +110,35 @@ export default function GetMobiLandingRestyled() {
       </section>
 
       {/* BENEFITS GRID */}
-      <section className="pb-10">
-        <Container>
+      <section id="benefits" className="pb-10">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
             <FeatureTile
               title="All Brands Supported"
               text="Fully compatible with all major brands and systems, ensuring seamless integration"
               icon="/images/supported-brands.svg"
+              id="benefit-all-brands-title"
             />
             <FeatureTile
               title="Zero Touch Enrollment"
               text="Set up devices remotely without opening the box – no need to physically touch the phone ever again, smartphone management has never been so simple"
               icon="/images/zero-touch-enrollment.svg"
+              id="benefit-zero-touch-title"
             />
             <FeatureTile
               title="Full-Service Solution"
               text="GetMobi provides a complete platform for managing devices, offering all the tools and support needed for seamless integration and smooth operations"
               icon="/images/full-service-solution.svg"
+              id="benefit-full-service-title"
             />
             <FeatureTile
               title="API & Web-interface"
               text="Powerful API for deep integration and an intuitive web interface for effortless manual control — flexibility made simple"
               icon="/images/api-web-interface.svg"
+              id="benefit-api-title"
             />
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* HOW IT WORKS */}
