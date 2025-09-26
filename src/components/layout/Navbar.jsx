@@ -15,9 +15,6 @@ const links = [
 
 const landingAnchors = [
   // Anclas sólo cuando estás en "/"
-  { href: "#overview", label: "Platform Overview" },
-  { href: "#usecase", label: "Use case" },
-  { href: "#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {
