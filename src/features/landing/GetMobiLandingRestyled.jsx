@@ -1,35 +1,6 @@
 import React from "react";
-import globe1xWebp from "@/assets/globe/globe-visual@1x.webp";
-import globe2xWebp from "@/assets/globe/globe-visual@2x.webp";
-import globe1xPng from "@/assets/globe/globe-visual@1x.png";
 import BrandsTicker from "./components/BrandsTicker";
 import FAQ from "./components/FAQ";
-// Removed imports for debugging
-
-// Fallback SVG inline (data URI) por si todo lo demás falla
-const GLOBE_FALLBACK_DATAURI =
-  "data:image/svg+xml;charset=UTF-8," +
-  encodeURIComponent(`
-<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'>
-  <defs>
-    <radialGradient id='g' cx='50%' cy='50%' r='60%'>
-      <stop offset='0%' stop-color='#f1f5f9'/>
-      <stop offset='100%' stop-color='#e2e8f0'/>
-    </radialGradient>
-  </defs>
-  <circle cx='400' cy='400' r='340' fill='url(#g)' stroke='#cbd5e1' stroke-width='2'/>
-  <g stroke='#94a3b8' stroke-width='1' fill='none' opacity='.8'>
-    <circle cx='400' cy='400' r='60'/><circle cx='400' cy='400' r='120'/>
-    <circle cx='400' cy='400' r='180'/><circle cx='400' cy='400' r='240'/>
-    <circle cx='400' cy='400' r='300'/>
-    <ellipse cx='400' cy='400' rx='320' ry='120'/>
-    <ellipse cx='400' cy='400' rx='220' ry='340'/>
-  </g>
-  <g fill='#0f172a'>
-    <circle cx='300' cy='460' r='10'/><circle cx='505' cy='365' r='10'/><circle cx='590' cy='410' r='10'/>
-  </g>
-</svg>
-`);
 
 const Container = ({ className = "", children }) => (
   <div className={`mx-auto max-w-6xl px-4 md:px-6 ${className}`}>{children}</div>
@@ -225,34 +196,12 @@ export default function GetMobiLandingRestyled() {
             {/* Right column: Globe visual */}
             <figure className="relative rounded-xl border border-dashed border-slate-200 bg-white/60 p-3 md:p-5">
               <img
-                src={globe1xWebp}
-                srcSet={`${globe1xWebp} 1x, ${globe2xWebp} 2x`}
-                // onError: si falla WebP, probar PNG; si también falla, usar SVG inline
-                onError={e => {
-                  const el = e.currentTarget;
-                  if (!el.dataset.fallbackTriedPng) {
-                    el.dataset.fallbackTriedPng = "1";
-                    el.src = globe1xPng;
-                    el.srcset = ""; // evitamos que el navegador vuelva a intentar el webp
-                  } else {
-                    el.onerror = null;
-                    el.src = GLOBE_FALLBACK_DATAURI;
-                    el.srcset = "";
-                  }
-                }}
-                alt="Global presence map: LATAM, Europe, Middle A (schematic globe with routes)"
-                className="mx-auto block h-auto w-full max-w-[620px] object-contain drop-shadow-[0_8px_28px_rgba(2,6,23,0.12)]"
+                src="/images/world-globe.png"
+                alt="Global presence map: LATAM, Europe, Middle A (schematic globe with territories)"
                 loading="lazy"
                 decoding="async"
+                className="h-auto w-full max-w-[620px] object-contain"
               />
-              {/* caption / legend (opcional) */}
-              <figcaption className="pointer-events-none mt-3 text-center text-xs text-slate-500">
-                <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1">
-                  <span className="size-2 rounded-full bg-slate-800" /> Active presence
-                  <span className="ml-3 inline-block h-[2px] w-10 bg-slate-400 align-middle" />{" "}
-                  Reach & flows
-                </span>
-              </figcaption>
             </figure>
           </Card>
         </Container>
