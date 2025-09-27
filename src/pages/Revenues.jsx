@@ -26,8 +26,8 @@ export default function Revenues() {
                 New revenue streams
               </h1>
               <p className="mt-3 text-slate-600">
-                GetMobi brings you tools for both: promoting your own products and monetizing
-                partner content — all while protecting margins and compliance.
+                Promote products and monetize partner content — with Doyu surfaces that engage
+                users, reduce missed payments and grow their Cred Score.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
@@ -50,14 +50,15 @@ export default function Revenues() {
                 <Chip>Distributors</Chip>
               </div>
             </div>
-            <Card className="p-6">
-              <div className="h-full w-full rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400 text-center px-6">
-                Phone mockups placeholder
-                <div className="mt-3 text-xs text-slate-500">
-                  Partner apps • Doyu app in lock mode • Branding surfaces
-                </div>
-              </div>
-            </Card>
+            <div className="flex justify-center lg:justify-end items-center">
+              <img
+                src="/images/get-revenues-hero.svg"
+                alt="Phone mockups showing Doyu surfaces for monetization"
+                loading="eager"
+                decoding="async"
+                className="block w-full max-w-[min(560px,38vw)] md:max-w-[42vw] lg:max-w-[520px] xl:max-w-[580px] h-auto object-contain select-none pointer-events-none"
+              />
+            </div>
           </div>
         </Container>
       </section>
@@ -110,9 +111,8 @@ export default function Revenues() {
               <div>
                 <h3 className="text-xl font-semibold text-slate-900">Monetize partner content</h3>
                 <p className="mt-2 text-slate-600">
-                  Tap into GetMobi's affiliate ecosystem to feature relevant partner apps and
-                  content. Earn per install, engagement or purchase while keeping users in your
-                  journey.
+                  Feature relevant partner apps and bundles. Earn per install, engagement or
+                  purchase — rewards can reduce weekly payments.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Chip>Offerwall</Chip>
@@ -121,11 +121,15 @@ export default function Revenues() {
                   <Chip>Co-branded flows</Chip>
                 </div>
               </div>
-              <Card className="p-4">
-                <div className="h-60 rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400 text-center px-6">
-                  Partner apps and content for additional monetization
-                </div>
-              </Card>
+              <div className="flex justify-center lg:justify-end items-center">
+                <img
+                  src="/images/monetize-partner-content.svg"
+                  alt="Partner apps and content surfaces used for additional monetization"
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full max-w-[min(560px,38vw)] md:max-w-[42vw] lg:max-w-[520px] xl:max-w-[580px] h-auto object-contain select-none pointer-events-none"
+                />
+              </div>
             </div>
           </Card>
         </Container>
@@ -135,19 +139,38 @@ export default function Revenues() {
       <section className="py-6">
         <Container>
           <div className="grid gap-6 md:grid-cols-2">
-            <Card className="p-6 md:p-8">
+            <div className="p-6 md:p-8">
               <h3 className="text-xl font-semibold text-slate-900">GetMobi "Doyu" app</h3>
               <p className="mt-2 text-slate-600">
-                Undeletable app available even in lock mode gives quick access to your services,
-                reminders and support.
+                Built-in payment app with an ecosystem of offers & rewards. Users can track spend,
+                avoid late fees with reminders, and earn rewards that lower payments while improving
+                their Cred Score.
               </p>
               <ul className="mt-3 space-y-2 text-sm text-slate-700">
+                <li>• Earn points by completing tasks and offers</li>
+                <li>• Notes & reminders to avoid late payments</li>
+                <li>• Cashback via affiliate links on transactions</li>
                 <li>• Shortcut tiles on home/lock screen</li>
-                <li>• Payment due nudges and receipts</li>
-                <li>• Deep links to your offers</li>
+                <li>• Payment nudges, receipts & deep links</li>
+                <li>• Undeletable presence in lock mode</li>
               </ul>
-            </Card>
-            <Card className="p-6 md:p-8">
+              <div className="mt-6 flex justify-center lg:justify-end items-center">
+                <div className="doyu-illustration mx-auto lg:mx-0 shrink-0">
+                  <img
+                    src="/images/doyu-app-mobile.svg"
+                    onError={e => {
+                      e.currentTarget.src = "/images/doyu-app-mobile.png";
+                    }}
+                    alt="GetMobi Doyu app preview"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(min-width:1024px) 280px, 40vw"
+                    className="doyu-img h-auto w-[min(280px,40vw)] max-w-[280px] object-contain select-none pointer-events-none"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="p-6 md:p-8">
               <h3 className="text-xl font-semibold text-slate-900">Brand surfaces</h3>
               <p className="mt-2 text-slate-600">
                 Smartphone branding with wallpaper presets and alert messages, fully compliant and
@@ -158,7 +181,19 @@ export default function Revenues() {
                 <li>• Lock-screen alerts</li>
                 <li>• Whitelist critical apps</li>
               </ul>
-            </Card>
+              <div className="mt-6 flex justify-center lg:justify-end items-center">
+                <div className="brand-illustration mx-auto lg:mx-0 shrink-0">
+                  <img
+                    src="/images/brand-surfaces.svg"
+                    alt="Brand surfaces: wallpaper presets and compliant alert messages"
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(min-width:1024px) 360px, 45vw"
+                    className="brand-img h-auto w-[min(360px,45vw)] max-w-[360px] object-contain select-none pointer-events-none"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
