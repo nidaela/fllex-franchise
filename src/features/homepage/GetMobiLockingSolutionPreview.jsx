@@ -1,16 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import Container from "@/components/ui/Container";
 
 // Tailwind-only, no external deps. Drop this component into a React + Tailwind project.
 // Design goal: faithfully mirror the screenshots you shared while keeping the UI clean and responsive.
-
-const Stat = ({ label, value, caption }) => (
-  <div className="rounded-2xl border border-slate-200 bg-white shadow-card p-5 min-w-[160px] text-center">
-    <div className="text-slate-900 font-extrabold text-2xl leading-none">{value}</div>
-    <div className="mt-1 text-slate-700 font-semibold">{label}</div>
-    {caption && <div className="mt-1 text-slate-500 text-xs">{caption}</div>}
-  </div>
-);
 
 const Bullet = ({ children }) => (
   <li className="flex items-start gap-2">
@@ -30,67 +22,6 @@ const Pill = ({ children }) => (
     {children}
   </span>
 );
-
-function HeroSegmentBox() {
-  const options = [
-    {
-      key: "financing",
-      label: "For device financing/lending",
-      bullets: [
-        "Lower default risk with device-as-collateral control",
-        "Automated reminders and friendly nudges for on-time payments",
-        "Offer more competitive rates with stronger cash flow",
-      ],
-    },
-    {
-      key: "retail",
-      label: "For retailers and carriers",
-      bullets: [
-        "Approve more customers while protecting margins",
-        "Reduce losses and chargebacks with payment compliance",
-        "Grow repeat sales via loyalty and upsell programs",
-      ],
-    },
-    {
-      key: "fleet",
-      label: "Corporate fleet management",
-      bullets: [
-        "Stop chip swapping and unauthorized SIM changes",
-        "Lost mode, geofence, and whitelist apps to prevent misuse",
-        "Full visibility across BYOD and company-owned devices",
-      ],
-    },
-  ];
-  const [seg, setSeg] = useState(options[0].key);
-  const current = options.find(o => o.key === seg) || options[0];
-
-  return (
-    <Card className="p-5 md:p-6">
-      <div className="flex items-center justify-between gap-4">
-        <div className="text-sm text-slate-600">Segment</div>
-        <select
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-          value={seg}
-          onChange={e => setSeg(e.target.value)}
-        >
-          {options.map(o => (
-            <option key={o.key} value={o.key}>
-              {o.label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <ul className="mt-4 space-y-2 text-sm text-slate-700">
-        {current.bullets.map((b, i) => (
-          <Bullet key={i}>{b}</Bullet>
-        ))}
-      </ul>
-      <button className="mt-3 text-sm font-medium text-slate-700 underline">
-        See all use cases
-      </button>
-    </Card>
-  );
-}
 
 const UseCaseCard = ({ title, bullets }) => (
   <Card className="p-6">
@@ -123,50 +54,110 @@ export default function GetMobiLockingSolutionPreview() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Hero */}
-      <section className="pt-10 pb-8">
-        <Container>
-          <Pill>Device financing platform</Pill>
-          <h1 className="mt-4 text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight">
-            Locking solution for
-            <br className="hidden md:block" /> device financing
-          </h1>
-          <p className="mt-3 max-w-2xl text-slate-600">
-            Turn device financing into a growth engine. GetMobi secures every loan with smart device
-            control, payment compliance, and friendly reminders. Approve more buyers, cut
-            delinquency, and protect margins without adding risk.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button className="rounded-xl bg-black px-4 py-2 text-white text-sm font-semibold">
-              Book a demo
-            </button>
-            <a
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold"
-              href="https://getmobi.me"
-              target="_blank"
+      <main id="main">
+        <section
+          aria-labelledby="locking-hero-title"
+          className="relative mx-auto w-full max-w-7xl px-6 md:px-8 min-h-[calc(100svh-88px)] grid grid-cols-1 md:grid-cols-2 items-center gap-x-12 gap-y-12"
+        >
+          {/* Texto */}
+          <div>
+            <p className="mb-4 text-sm font-medium text-slate-500">Device financing platform</p>
+            <h1
+              id="locking-hero-title"
+              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900"
             >
-              Learn more on getmobi.me
-            </a>
+              Locking solution for <br className="hidden sm:block" /> device financing
+            </h1>
+            <p className="mt-5 max-w-[70ch] text-lg text-slate-600">
+              Turn device financing into a growth engine. GetMobi secures every loan with smart
+              device control, payment compliance, and friendly reminders. Approve more buyers, cut
+              delinquency, and protect margins without adding risk.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="/lead-form"
+                className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-base font-semibold text-white shadow-sm transition
+                           hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/60 focus-visible:ring-offset-2"
+                aria-label="Book a demo"
+              >
+                Book a demo
+              </a>
+              {/* ⛔️ Eliminado el botón secundario "Learn more on getmobi.me" */}
+            </div>
+
+            {/* Stats mejoradas */}
+            <ul
+              role="list"
+              aria-label="Key outcomes"
+              className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
+            >
+              {/* Card 1 */}
+              <li
+                className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
+                           focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
+                aria-labelledby="stat-on-time"
+                aria-describedby="desc-on-time"
+                tabIndex={0}
+              >
+                <p id="stat-on-time" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  <span className="sr-only">Up to</span> up to <strong>70%</strong>
+                </p>
+                <p id="desc-on-time" className="mt-1 text-sm sm:text-base text-slate-600">
+                  Increase on-time payments
+                </p>
+              </li>
+
+              {/* Card 2 */}
+              <li
+                className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
+                           focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
+                aria-labelledby="stat-default"
+                aria-describedby="desc-default"
+                tabIndex={0}
+              >
+                <p id="stat-default" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  −<strong>50%</strong>
+                </p>
+                <p id="desc-default" className="mt-1 text-sm sm:text-base text-slate-600">
+                  Default reduction
+                </p>
+              </li>
+
+              {/* Card 3 */}
+              <li
+                className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
+                           focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
+                aria-labelledby="stat-golive"
+                aria-describedby="desc-golive"
+                tabIndex={0}
+              >
+                <p id="stat-golive" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  in <strong>weeks</strong>
+                </p>
+                <p id="desc-golive" className="mt-1 text-sm sm:text-base text-slate-600">
+                  Go-live
+                </p>
+              </li>
+            </ul>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Stat value="up to 70%" label="Increase on-time" caption="payments" />
-            <Stat value="-50%" label="Default reduction" />
-            <Stat value="in weeks" label="Go-live" />
+          {/* Ilustración, sin contenedor de tarjeta */}
+          <div className="relative p-0">
+            <img
+              src="/images/locking-solution-hero.svg"
+              alt="Unlocked smartphone illustrating secure device financing"
+              decoding="async"
+              loading="eager"
+              className="block w-full h-auto max-h-[640px] object-contain"
+              sizes="(min-width:1024px) 560px, (min-width:768px) 48vw, 92vw"
+            />
           </div>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <HeroSegmentBox />
-            <Card className="p-6 hidden md:block">
-              <div className="h-full w-full rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400">
-                Illustration placeholder
-              </div>
-            </Card>
-          </div>
-        </Container>
-      </section>
+        </section>
+      </main>
 
       {/* Four benefit tiles */}
-      <section id="benefits" className="pb-8">
+      <section id="benefits" className="pt-10 md:pt-12 pb-8">
         <Container>
           <div className="grid gap-4 md:grid-cols-4">
             <Card className="p-6">
@@ -231,10 +222,14 @@ export default function GetMobiLockingSolutionPreview() {
                   </li>
                 </ul>
               </div>
-              <div className="hidden md:block">
-                <div className="h-48 rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400">
-                  Illustration placeholder
-                </div>
+              <div className="flex items-center justify-center">
+                <img
+                  src="/images/payment-compliance.svg"
+                  alt="Friendly reminders and partial lock options help customers stay on track"
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto h-auto w-full max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] object-contain"
+                />
               </div>
             </div>
           </Card>
@@ -242,10 +237,14 @@ export default function GetMobiLockingSolutionPreview() {
           <div className="mt-6 grid gap-6">
             <Card className="p-6 md:p-8">
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="hidden md:block">
-                  <div className="h-48 rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400">
-                    Illustration placeholder
-                  </div>
+                <div className="flex items-center justify-center">
+                  <img
+                    src="/images/eliminate-default-risk.svg"
+                    alt="Smartphone-based collateral reduces defaults and protects margins"
+                    loading="lazy"
+                    decoding="async"
+                    className="mx-auto h-auto w-full max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] object-contain"
+                  />
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold text-slate-900">
@@ -271,12 +270,6 @@ export default function GetMobiLockingSolutionPreview() {
                     </li>
                   </ul>
                 </div>
-              </div>
-            </Card>
-
-            <Card className="p-6">
-              <div className="h-40 rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400">
-                Chart or dashboard placeholder
               </div>
             </Card>
           </div>
@@ -398,10 +391,14 @@ export default function GetMobiLockingSolutionPreview() {
                   </li>
                 </ul>
               </div>
-              <div className="hidden md:block">
-                <div className="h-48 rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400">
-                  Device fleet map placeholder
-                </div>
+              <div className="flex items-center justify-center">
+                <img
+                  src="/images/fleet-management.svg"
+                  alt="End-to-end enterprise fleet protection with lock, geofence and lost-mode"
+                  loading="lazy"
+                  decoding="async"
+                  className="mx-auto h-auto w-full max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] object-contain"
+                />
               </div>
             </div>
           </Card>
