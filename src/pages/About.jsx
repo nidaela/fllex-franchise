@@ -29,21 +29,91 @@ const LogoTile = ({ children = "Logo" }) => (
   </div>
 );
 
-const TeamCard = ({ name, role, bio }) => (
-  <Card className="p-6 md:p-8">
-    <div className="rounded-2xl bg-slate-100/70 text-slate-400 grid place-items-center h-64 md:h-72">
-      Headshot
-    </div>
-    <div className="mt-5">
-      <div className="text-lg font-semibold text-slate-900">{name}</div>
-      <div className="text-sm text-slate-600">{role}</div>
-      <p className="mt-2 text-sm text-slate-600">{bio}</p>
-      <a href="#" className="mt-3 inline-block underline text-slate-800">
-        LinkedIn
-      </a>
-    </div>
-  </Card>
+const TeamCard = ({ name, role, bio, photo, linkedin }) => (
+  <article>
+    <Card className="p-6 md:p-8">
+      {photo ? (
+        <img
+          src={photo}
+          alt={`Headshot of ${name}`}
+          className="h-64 md:h-72 w-full rounded-2xl object-cover bg-slate-100"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        <div
+          className="h-64 md:h-72 w-full rounded-2xl bg-slate-100/70 border border-slate-200 flex items-center justify-center text-slate-400"
+          role="img"
+          aria-label={`${name} headshot placeholder`}
+        >
+          Headshot
+        </div>
+      )}
+      <div className="mt-5">
+        <h3 className="text-lg font-semibold text-slate-900">{name}</h3>
+        <p className="text-sm text-slate-600">{role}</p>
+        <p className="mt-2 text-sm text-slate-600">{bio}</p>
+        {linkedin && (
+          <a
+            href={linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-slate-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-500"
+            aria-label={`Open ${name}'s LinkedIn profile in a new tab`}
+            title={`LinkedIn – ${name}`}
+          >
+            <span>LinkedIn</span>
+          </a>
+        )}
+      </div>
+    </Card>
+  </article>
 );
+
+const teamMembers = [
+  {
+    name: "Victor Kirnarskiy",
+    role: "CEO",
+    bio: "Fintech entrepreneur, partnerships and growth",
+    photo: "/images/victor-kirnarskiy  .jpeg",
+    linkedin: "https://www.linkedin.com/in/kirnarskiy/",
+  },
+  {
+    name: "Yuriy Daybov",
+    role: "CTO",
+    bio: "20+ years in software, platform security and scale",
+    photo: "/images/yuriy-daybov.jpeg",
+    linkedin: "https://www.linkedin.com/in/daybov/",
+  },
+  {
+    name: "Anastasia Khmeleva",
+    role: "Systems Analyst",
+    bio: "Enterprise flows, integrations, QA discipline",
+    photo: null,
+    linkedin: "https://linkedin.com/in/anastasia-khmeleva",
+  },
+  {
+    name: "Daniil Gusman",
+    role: "Product & designer",
+    bio: "Built 2 similar products in CIS, UX / UI expert and designer.",
+    photo: null,
+    linkedin: "https://linkedin.com/in/daniil-gusman",
+  },
+  {
+    name: "Ikar Shlegel",
+    role: "R&D engineer",
+    bio: "Apple-certified engineer and MDM solutions expert across all OS and platforms.",
+    photo: null,
+    linkedin: "https://www.linkedin.com/in/ikar-shlegel-85b298192/",
+  },
+  {
+    name: "Georgy Nizhnichenko",
+    role: "GTM lead, LatAm sales",
+    bio: "6 years of international go-to-market in B2B2C. Spanish speaker (critical for our launch in MX).",
+    photo: "/images/georgy-nizhnichenko.jpeg",
+    linkedin: "https://www.linkedin.com/in/georgy-nizhnichenko-3a2554335/",
+  },
+];
 
 export default function About() {
   return (
@@ -75,11 +145,15 @@ export default function About() {
                 </a>
               </div>
             </div>
-            <Card className="p-6">
-              <div className="h-full w-full rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400">
-                Illustration - risk down, payments up
-              </div>
-            </Card>
+            <figure className="flex justify-center md:justify-end">
+              <img
+                src="/images/about-getmobi.svg"
+                alt="Reduce risk, increase on-time payments with device-lock tech"
+                loading="eager"
+                decoding="async"
+                className="w-full h-auto max-w-[580px] mx-auto md:mx-0 object-contain select-none pointer-events-none"
+              />
+            </figure>
           </div>
         </Container>
       </section>
@@ -106,11 +180,15 @@ export default function About() {
                   Replace metrics with your verified numbers before launch.
                 </p>
               </div>
-              <Card className="p-4">
-                <div className="h-72 md:h-96 rounded-xl border border-dashed border-slate-200 grid place-items-center text-slate-400">
-                  Line chart - default rate trending down
-                </div>
-              </Card>
+              <figure className="flex justify-center md:justify-end">
+                <img
+                  src="/images/mission.svg"
+                  alt="Mission: defaults down, sell-through up, on-time payments up"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto max-w-[620px] mx-auto md:mx-0 object-contain select-none pointer-events-none"
+                />
+              </figure>
             </div>
           </Card>
         </Container>
@@ -203,22 +281,17 @@ export default function About() {
           <Card className="p-6 md:p-8">
             <h3 className="text-3xl font-extrabold text-slate-900">Our team</h3>
             <p className="mt-1 text-slate-600">People who build and operate the platform.</p>
-            <div className="mt-6 grid gap-6 md:grid-cols-3">
-              <TeamCard
-                name="Victor Kimarskiy"
-                role="CEO"
-                bio="Fintech entrepreneur, partnerships and growth"
-              />
-              <TeamCard
-                name="Yuriy Daybov"
-                role="CTO"
-                bio="20+ years in software, platform security and scale"
-              />
-              <TeamCard
-                name="Anastasia Khmeleva"
-                role="Systems Analyst"
-                bio="Enterprise flows, integrations, QA discipline"
-              />
+            <div className="mt-6 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+              {teamMembers.map(member => (
+                <TeamCard
+                  key={member.name}
+                  name={member.name}
+                  role={member.role}
+                  bio={member.bio}
+                  photo={member.photo}
+                  linkedin={member.linkedin}
+                />
+              ))}
             </div>
           </Card>
         </Container>
