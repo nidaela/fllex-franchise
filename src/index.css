@@ -42,19 +42,46 @@ body {
   min-width: 0;
 }
 
-/* ===== Banner de marcas (namespaced) ===== */
-.gm-brands {
-  position: relative;
+/* ===== Brands marquee ===== */
+
+/* Viewport con efecto de desvanecido en bordes */
+.brands-viewport {
+  --mask-size: 64px; /* margen visual en bordes */
+  --speed: 28s; /* velocidad por defecto */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--mask-size),
+    black calc(100% - var(--mask-size)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    black var(--mask-size),
+    black calc(100% - var(--mask-size)),
+    transparent 100%
+  );
 }
 
-/* fade lateral solo dentro del banner */
-.gm-brands .mask-fade-x {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+/* Fila de logos (una pista) */
+.brands-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-inline: clamp(2rem, 6vw, 5rem);
+  white-space: nowrap;
 }
 
-/* keyframes con prefijo para evitar colisiones */
-@keyframes gm-marquee-x {
+/* Contenedor de las dos pistas que se desplazan juntas */
+.brands-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Animación derecha → izquierda (duplicamos filas para efecto infinito) */
+@keyframes marquee-left {
   from {
     transform: translateX(0);
   }
@@ -63,37 +90,36 @@ body {
   }
 }
 
-/* animación solo en el banner */
-.gm-brands .animate-marquee {
-  animation: gm-marquee-x 28s linear infinite;
-}
-.gm-brands:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-/* Pausa en hover/focus para ser usable */
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-/* Respeto a reduce-motion */
-@media (prefers-reduced-motion: reduce) {
-  .gm-brands .animate-marquee {
-    animation: none;
+/* Por defecto, activa animación solo si el usuario NO prefiere reducir movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .brands-track {
+    animation: marquee-left var(--speed) linear infinite;
+    /* Optimización GPU */
+    transform: translate3d(0, 0, 0);
   }
-  .marquee-track {
-    animation: none !important;
+
+  /* Pausar en hover/focus para accesibilidad */
+  .brands-viewport:hover .brands-track,
+  .brands-viewport:focus-within .brands-track {
+    animation-play-state: paused;
   }
 }
 
-/* Restringe color de íconos SOLO en el banner */
-.gm-brands .brand-icon {
-  color: rgb(100 116 139); /* slate-500 */
-  transition: color 0.2s ease;
+/* Tamaño de logos (no fuerzas altura si ya hay utilidades; solo proporción) */
+.brands-row img,
+.brands-row svg {
+  height: clamp(22px, 4.5vw, 36px);
+  width: auto;
+  opacity: 0.85;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
-.gm-brands .brand-icon:hover {
-  color: rgb(51 65 85); /* slate-700 */
+.brands-row a:focus-visible img,
+.brands-row a:focus-visible svg,
+.brands-row img:hover,
+.brands-row svg:hover {
+  opacity: 1;
 }
 
 /* ===== Benefit Cards Accessibility ===== */
@@ -201,4 +227,9 @@ body {
 .benefit-card:focus-within {
   box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6); /* indigo-500 */
   outline: none;
+}
+
+/* --- Hero utilities --- */
+.text-balance {
+  text-wrap: balance;
 }

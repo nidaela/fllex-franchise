@@ -18,14 +18,14 @@ function BrandItem({ name, Icon, fallbackSrc }) {
       {Icon ? (
         <Icon
           aria-label={name}
-          className="h-7 w-auto sm:h-8 md:h-10 lg:h-12 xl:h-14 text-slate-500 hover:text-slate-700 transition-colors"
+          className="text-slate-500 hover:text-slate-700 transition-colors"
           role="img"
         />
       ) : (
         <img
           src={fallbackSrc}
           alt={name}
-          className="h-7 sm:h-8 md:h-10 lg:h-12 xl:h-14 w-auto object-contain opacity-80 transition-opacity duration-200 group-hover:opacity-100"
+          className="w-auto object-contain transition-opacity duration-200 group-hover:opacity-100"
           loading="lazy"
           decoding="async"
         />
@@ -55,44 +55,31 @@ export default function BrandsTicker() {
 
   return (
     <section
-      id="brands"
-      aria-labelledby="brands-title"
-      className="w-full overflow-hidden py-10 sm:py-12 md:py-16 bg-transparent"
+      role="region"
+      aria-label="Supported brands"
+      className="brands mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-8"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h3
-          id="brands-title"
-          className="text-center font-semibold tracking-tight text-slate-800/90
-                     text-xl sm:text-2xl md:text-3xl"
-        >
-          Supported brands
-        </h3>
+      {/* Título accesible */}
+      <h2 className="text-center text-xl md:text-2xl font-semibold text-slate-800 mb-6">
+        Supported brands
+      </h2>
 
-        {/* track del carrusel */}
-        <div
-          className="relative mt-8 sm:mt-10"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Supported brands logos"
-        >
-          <div className="flex w-[200%] animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
-            {[0, 1].map(dup => (
-              <ul
-                key={dup}
-                className="flex w-1/2 shrink-0 items-center gap-8 sm:gap-10 md:gap-12 lg:gap-14"
-                aria-hidden={dup === 1 ? "true" : "false"}
-              >
-                {items.map(({ name, Icon, fallbackSrc }) => (
-                  <BrandItem
-                    key={`${dup}-${name}`}
-                    name={name}
-                    Icon={Icon}
-                    fallbackSrc={fallbackSrc}
-                  />
-                ))}
-              </ul>
+      {/* Carril con máscara lateral y pausa al hover */}
+      <div className="brands-viewport relative overflow-hidden mx-auto" aria-hidden="false">
+        <div className="brands-track" aria-hidden="true">
+          {/* PISTA 1: reutiliza los componentes actuales */}
+          <ul className="brands-row">
+            {items.map(({ name, Icon, fallbackSrc }) => (
+              <BrandItem key={`1-${name}`} name={name} Icon={Icon} fallbackSrc={fallbackSrc} />
             ))}
-          </div>
+          </ul>
+
+          {/* PISTA 2: duplicada para bucle sin cortes */}
+          <ul className="brands-row" aria-hidden="true">
+            {items.map(({ name, Icon, fallbackSrc }) => (
+              <BrandItem key={`2-${name}`} name={name} Icon={Icon} fallbackSrc={fallbackSrc} />
+            ))}
+          </ul>
         </div>
       </div>
     </section>

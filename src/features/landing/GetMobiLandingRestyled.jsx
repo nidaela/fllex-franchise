@@ -97,28 +97,81 @@ export default function GetMobiLandingRestyled() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* HERO */}
-      <section id="overview" className="pt-16 pb-12">
-        <Container className="text-center">
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
-            Smartphone Control Platform for iPhone
-            <br className="hidden md:block" /> and Android
+      <section
+        aria-labelledby="hero-title"
+        className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center"
+      >
+        <div className="pt-14 sm:pt-16 lg:pt-20">
+          <h1
+            id="hero-title"
+            className="
+              text-gray-900
+              font-extrabold
+              tracking-[-0.02em]
+              leading-tight
+              text-balance
+              text-[clamp(2.2rem,6vw,4.2rem)]
+              md:text-[clamp(2.8rem,5vw,4.8rem)]
+              lg:text-[clamp(3.2rem,4vw,5.2rem)]
+            "
+          >
+            <span className="block">Smartphone Control Platform</span>
+            <span className="block">
+              for <span className="text-accent">iPhone</span> and{" "}
+              <span className="text-accent">Android</span>
+            </span>
           </h1>
-          <p className="mt-4 max-w-3xl mx-auto text-slate-600">
+
+          <p
+            className="
+              mt-5
+              max-w-[70ch]
+              text-[clamp(1rem,2.2vw,1.125rem)]
+              leading-relaxed
+              text-slate-600
+              mx-auto
+            "
+          >
             GetMobi empowers lenders and retailers to manage devices with real-time control, remote
             management, and full support for both iOS and Android.
           </p>
-          <div className="mt-6">
-            <Primary href="#contact">Book a demo</Primary>
+
+          <div className="mt-8">
+            <a
+              href="/lead-form"
+              className="
+                inline-flex items-center justify-center rounded-xl
+                px-6 py-3
+                text-[clamp(0.95rem,1.2vw,1rem)]
+                font-semibold
+                bg-slate-900 text-white hover:bg-slate-800 focus:outline-none
+                focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black
+                transition
+              "
+              aria-label="Book a demo"
+            >
+              Book a demo
+            </a>
           </div>
-          <Card className="mt-10 p-4 md:p-6">
-            <div className="relative w-full overflow-hidden rounded-lg bg-slate-50">
-              <img
-                src="/images/getmobi-dashboard.jpg"
-                alt="GetMobi Dashboard Screenshot"
-                className="w-full h-auto object-contain max-h-[400px] md:max-h-[500px] lg:max-h-[600px]"
-              />
-            </div>
-          </Card>
+        </div>
+      </section>
+
+      {/* DASHBOARD IMAGE */}
+      <section className="pb-10">
+        <Container>
+          <figure aria-labelledby="hero-dashboard-caption" className="mt-8 sm:mt-10 lg:mt-12">
+            <img
+              src="/images/getmobi-dashboard.jpg"
+              alt="GetMobi dashboard: listado de dispositivos y estados de licencia"
+              className="w-full h-auto rounded-3xl shadow-xl ring-1 ring-black/5"
+              loading="lazy"
+              decoding="async"
+              sizes="(min-width: 1024px) 960px, (min-width: 640px) 88vw, 100vw"
+            />
+            <figcaption id="hero-dashboard-caption" className="sr-only">
+              Vista del panel de dispositivos de GetMobi.
+            </figcaption>
+          </figure>
         </Container>
       </section>
 
