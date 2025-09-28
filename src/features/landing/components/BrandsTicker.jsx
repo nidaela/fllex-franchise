@@ -14,18 +14,17 @@ import {
 function BrandItem({ name, Icon, fallbackSrc }) {
   return (
     <li className="group flex items-center justify-center">
-      <span className="sr-only">{name}</span>
       {Icon ? (
         <Icon
           aria-label={name}
-          className="text-slate-500 hover:text-slate-700 transition-colors"
+          className="h-12 md:h-14 lg:h-16 text-slate-500 hover:text-slate-700 transition-colors opacity-70"
           role="img"
         />
       ) : (
         <img
           src={fallbackSrc}
           alt={name}
-          className="w-auto object-contain transition-opacity duration-200 group-hover:opacity-100"
+          className="h-12 md:h-14 lg:h-16 w-auto max-h-16 object-contain transition-opacity duration-200 group-hover:opacity-100 opacity-70"
           loading="lazy"
           decoding="async"
         />
@@ -55,31 +54,41 @@ export default function BrandsTicker() {
 
   return (
     <section
-      role="region"
-      aria-label="Supported brands"
-      className="brands mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-8"
+      id="supported-brands"
+      aria-labelledby="supported-brands-title"
+      className="w-full py-10 md:py-12 lg:py-14"
     >
-      {/* Título accesible */}
-      <h2 className="text-center text-xl md:text-2xl font-semibold text-slate-800 mb-6">
-        Supported brands
-      </h2>
+      <div className="max-w-screen-xl mx-auto px-4 md:px-6">
+        {/* Título visible */}
+        <h3
+          id="supported-brands-title"
+          className="text-lg md:text-xl lg:text-2xl font-medium leading-tight text-slate-900 text-center mb-4 md:mb-6"
+          aria-label="Supported brands"
+        >
+          Supported brands
+        </h3>
 
-      {/* Carril con máscara lateral y pausa al hover */}
-      <div className="brands-viewport relative overflow-hidden mx-auto" aria-hidden="false">
-        <div className="brands-track" aria-hidden="true">
-          {/* PISTA 1: reutiliza los componentes actuales */}
-          <ul className="brands-row">
-            {items.map(({ name, Icon, fallbackSrc }) => (
-              <BrandItem key={`1-${name}`} name={name} Icon={Icon} fallbackSrc={fallbackSrc} />
-            ))}
-          </ul>
+        {/* Carril con máscara lateral y pausa al hover */}
+        <div
+          className="brands-viewport relative overflow-hidden mx-auto"
+          aria-hidden="false"
+          aria-labelledby="supported-brands-title"
+        >
+          <div className="brands-track" aria-hidden="true">
+            {/* PISTA 1: reutiliza los componentes actuales */}
+            <ul role="list" className="brands-row">
+              {items.map(({ name, Icon, fallbackSrc }) => (
+                <BrandItem key={`1-${name}`} name={name} Icon={Icon} fallbackSrc={fallbackSrc} />
+              ))}
+            </ul>
 
-          {/* PISTA 2: duplicada para bucle sin cortes */}
-          <ul className="brands-row" aria-hidden="true">
-            {items.map(({ name, Icon, fallbackSrc }) => (
-              <BrandItem key={`2-${name}`} name={name} Icon={Icon} fallbackSrc={fallbackSrc} />
-            ))}
-          </ul>
+            {/* PISTA 2: duplicada para bucle sin cortes */}
+            <ul role="list" className="brands-row" aria-hidden="true">
+              {items.map(({ name, Icon, fallbackSrc }) => (
+                <BrandItem key={`2-${name}`} name={name} Icon={Icon} fallbackSrc={fallbackSrc} />
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

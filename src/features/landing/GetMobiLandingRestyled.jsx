@@ -179,7 +179,7 @@ export default function GetMobiLandingRestyled() {
       <BrandsTicker />
 
       {/* BENEFITS INTRO */}
-      <section className="pb-4">
+      <section className="container mx-auto px-4 pt-6 md:pt-8 lg:pt-10">
         <Container className="text-center">
           <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900">
             Discover the Benefits of GetMobi

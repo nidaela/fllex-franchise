@@ -68,8 +68,8 @@ body {
 .brands-row {
   display: flex;
   align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
-  padding-inline: clamp(2rem, 6vw, 5rem);
+  gap: clamp(1.5rem, 5vw, 3rem);
+  padding-inline: clamp(1.5rem, 5vw, 3rem);
   white-space: nowrap;
 }
 
@@ -108,7 +108,7 @@ body {
 /* Tamaño de logos (no fuerzas altura si ya hay utilidades; solo proporción) */
 .brands-row img,
 .brands-row svg {
-  height: clamp(22px, 4.5vw, 36px);
+  height: clamp(48px, 6vw, 64px);
   width: auto;
   opacity: 0.85;
   transition:
