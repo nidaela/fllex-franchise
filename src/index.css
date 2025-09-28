@@ -233,3 +233,25 @@ body {
 .text-balance {
   text-wrap: balance;
 }
+
+/* ===== Locking Solution Illustrations ===== */
+/* Responsive sizing for locking solution card illustrations */
+.lock-illustration {
+  max-width: clamp(200px, 28vw, 420px); /* reduce size relative to container */
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .lock-illustration {
+    max-width: clamp(180px, 34vw, 360px);
+  }
+}
+
+@media (max-width: 768px) {
+  .lock-illustration {
+    max-width: clamp(160px, 48vw, 320px);
+    margin-inline: auto; /* centered on mobile */
+  }
+}

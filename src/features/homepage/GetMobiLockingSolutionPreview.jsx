@@ -225,10 +225,11 @@ export default function GetMobiLockingSolutionPreview() {
               <div className="flex items-center justify-center">
                 <img
                   src="/images/payment-compliance.svg"
-                  alt="Friendly reminders and partial lock options help customers stay on track"
+                  alt="Payment compliance with reminders and logs"
                   loading="lazy"
                   decoding="async"
-                  className="mx-auto h-auto w-full max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] object-contain"
+                  sizes="(max-width: 768px) 42vw, (max-width: 1200px) 32vw, 28vw"
+                  className="lock-illustration"
                 />
               </div>
             </div>
@@ -240,10 +241,11 @@ export default function GetMobiLockingSolutionPreview() {
                 <div className="flex items-center justify-center">
                   <img
                     src="/images/eliminate-default-risk.svg"
-                    alt="Smartphone-based collateral reduces defaults and protects margins"
+                    alt="Eliminate default risk with device-as-collateral protection"
                     loading="lazy"
                     decoding="async"
-                    className="mx-auto h-auto w-full max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] object-contain"
+                    sizes="(max-width: 768px) 42vw, (max-width: 1200px) 32vw, 28vw"
+                    className="lock-illustration"
                   />
                 </div>
                 <div>
@@ -394,10 +396,11 @@ export default function GetMobiLockingSolutionPreview() {
               <div className="flex items-center justify-center">
                 <img
                   src="/images/fleet-management.svg"
-                  alt="End-to-end enterprise fleet protection with lock, geofence and lost-mode"
+                  alt="Corporate device fleet management with tamper-proof protection"
                   loading="lazy"
                   decoding="async"
-                  className="mx-auto h-auto w-full max-w-[520px] lg:max-w-[560px] xl:max-w-[600px] object-contain"
+                  sizes="(max-width: 768px) 42vw, (max-width: 1200px) 32vw, 28vw"
+                  className="lock-illustration"
                 />
               </div>
             </div>
