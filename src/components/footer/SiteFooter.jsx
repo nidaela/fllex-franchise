@@ -2,7 +2,7 @@ import Container from "@/components/ui/Container";
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-12">
+    <footer role="contentinfo" aria-label="Site footer" className="mt-12">
       <Container>
         <div className="rounded-2xl border border-slate-200 bg-white shadow-card p-6 md:p-8">
           <div className="grid gap-6 md:grid-cols-3">

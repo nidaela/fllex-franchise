@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContextProvider";
-import Navbar from "./components/layout/Navbar";
+import SiteLayout from "./layouts/SiteLayout";
 
 // Páginas (ajusta imports a tus rutas reales)
 import GetMobiLandingRestyled from "./features/landing/GetMobiLandingRestyled";
@@ -17,17 +17,18 @@ function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
-        <Navbar />
         <Routes>
-          <Route path="/" element={<GetMobiLandingRestyled />} />
-          <Route path="/locking-solution" element={<GetMobiLockingSolutionPreview />} />
-          <Route path="/revenues" element={<Revenues />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/lead-form" element={<Lead />} />
-          <Route path="/pricing" element={<Pricing />} />
-          <Route path="/solutions" element={<Solutions />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/" element={<SiteLayout />}>
+            <Route index element={<GetMobiLandingRestyled />} />
+            <Route path="locking-solution" element={<GetMobiLockingSolutionPreview />} />
+            <Route path="revenues" element={<Revenues />} />
+            <Route path="about" element={<About />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path="lead-form" element={<Lead />} />
+            <Route path="pricing" element={<Pricing />} />
+            <Route path="solutions" element={<Solutions />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </ThemeProvider>

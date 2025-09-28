@@ -337,7 +337,7 @@ export default function GetMobiLandingRestyled() {
         </Container>
       </section>
 
-      {/* CTA + FOOTER */}
+      {/* CTA */}
       <section id="contact" className="pb-16">
         <Container>
           <Card className="p-10 text-center">
@@ -350,65 +350,6 @@ export default function GetMobiLandingRestyled() {
             </p>
             <div className="mt-6">
               <Ghost>Book a Demo</Ghost>
-            </div>
-          </Card>
-          <Card className="mt-8 p-6">
-            <div className="grid gap-6 md:grid-cols-3">
-              <div>
-                <div className="font-semibold text-slate-900">About</div>
-                <ul className="mt-2 space-y-2 text-sm text-slate-700">
-                  <li>
-                    <a className="underline" href="#overview">
-                      Platform Overview
-                    </a>
-                  </li>
-                  <li>
-                    <a className="underline" href="#usecase">
-                      Use case
-                    </a>
-                  </li>
-                  <li>
-                    <a className="underline" href="#faq">
-                      FAQ
-                    </a>
-                  </li>
-                  <li>
-                    <a className="underline" href="#">
-                      Terms & Conditions ES
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <div className="font-semibold text-slate-900">Contact us</div>
-                <ul className="mt-2 space-y-2 text-sm text-slate-700">
-                  <li>
-                    <a className="underline" href="#">
-                      LinkedIn
-                    </a>
-                  </li>
-                  <li>
-                    <a className="underline" href="#">
-                      Facebook
-                    </a>
-                  </li>
-                  <li>
-                    <a className="underline" href="#">
-                      Telegram
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <div className="font-semibold text-slate-900">Address & Phone</div>
-                <p className="mt-2 text-sm text-slate-700">
-                  FDBC0289 Compass Building, Al Shohada road, Ras Al Khaimah, UAE
-                </p>
-                <p className="mt-1 text-sm text-slate-700">+971551533288 • hello@getmobi.me</p>
-              </div>
-            </div>
-            <div className="mt-6 border-t border-slate-200 pt-4 text-xs text-slate-500">
-              © 2025 GetMobi FZ-LLC. All rights reserved
             </div>
           </Card>
         </Container>
