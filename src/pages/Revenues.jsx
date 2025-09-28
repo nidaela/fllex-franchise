@@ -72,17 +72,22 @@ export default function Revenues() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* HERO */}
-      <section className="pt-10 pb-8">
+      <section id="revenues-hero" aria-labelledby="revenues-hero-title" className="py-6">
         <Container>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div>
-              <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight">
+          <div className="grid grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Text content */}
+            <div className="col-span-12 lg:col-span-6">
+              <h1
+                id="revenues-hero-title"
+                className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight"
+              >
                 New revenue streams
               </h1>
               <p className="mt-3 text-slate-600">
                 Promote products and monetize partner content — with Doyu surfaces that engage
                 users, reduce missed payments and grow their Cred Score.
               </p>
+
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="/contact"
@@ -97,6 +102,7 @@ export default function Revenues() {
                   Talk to sales
                 </a>
               </div>
+
               <div className="mt-6 flex flex-wrap gap-3">
                 <Chip>Banks</Chip>
                 <Chip>Telcos</Chip>
@@ -104,15 +110,17 @@ export default function Revenues() {
                 <Chip>Distributors</Chip>
               </div>
             </div>
-            <div className="flex justify-center lg:justify-end items-center">
+
+            {/* Image content */}
+            <figure className="col-span-12 lg:col-span-6" aria-hidden="true">
               <img
                 src="/images/get-revenues-hero.svg"
-                alt="Phone mockups showing Doyu surfaces for monetization"
+                alt="Doyu app in hand, rewards and payments"
                 loading="eager"
                 decoding="async"
-                className="block w-full max-w-[min(560px,38vw)] md:max-w-[42vw] lg:max-w-[520px] xl:max-w-[580px] h-auto object-contain select-none pointer-events-none"
+                className="aspect-[3/4] max-w-[520px] w-full ml-auto object-contain"
               />
-            </div>
+            </figure>
           </div>
         </Container>
       </section>
@@ -168,23 +176,47 @@ export default function Revenues() {
       />
 
       {/* GETMOBI DOYU APP */}
-      <ContentSection
-        id="doyu-app-title"
-        title='GetMobi "Doyu" app'
-        description="Built-in payment app with an ecosystem of offers & rewards. Users can track spend, avoid late fees with reminders, and earn rewards that lower payments while improving their Cred Score."
-        imageSrc="/images/doyu-app-mobile.svg"
-        imageAlt="GetMobi Doyu app preview showing payment interface and rewards system"
-        fallbackSrc="/images/doyu-app-mobile.png"
-      >
-        <ul className="mt-3 space-y-2 text-sm text-slate-700">
-          <li>• Earn points by completing tasks and offers</li>
-          <li>• Notes & reminders to avoid late payments</li>
-          <li>• Cashback via affiliate links on transactions</li>
-          <li>• Shortcut tiles on home/lock screen</li>
-          <li>• Payment nudges, receipts & deep links</li>
-          <li>• Undeletable presence in lock mode</li>
-        </ul>
-      </ContentSection>
+      <section aria-labelledby="doyu-app-title" className="py-6">
+        <Container>
+          <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur-sm p-6 md:p-8">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+              {/* Image - Left side on desktop, right side on mobile */}
+              <figure className="order-2 md:order-1 md:col-span-6 w-full" aria-hidden="true">
+                <img
+                  src="/images/doyu-app-mobile.svg"
+                  alt="Preview of Doyu app showing payment interface and rewards"
+                  className="w-full h-auto max-h-[420px] object-contain"
+                  loading="lazy"
+                  decoding="async"
+                  onError={e => {
+                    e.currentTarget.src = "/images/doyu-app-mobile.png";
+                  }}
+                />
+              </figure>
+
+              {/* Content - Right side on desktop, left side on mobile */}
+              <div className="order-1 md:order-2 md:col-span-6">
+                <h2 id="doyu-app-title" className="text-xl font-semibold text-slate-900">
+                  GetMobi "Doyu" app
+                </h2>
+                <p className="mt-2 text-slate-600">
+                  Built-in payment app with an ecosystem of offers & rewards. Users can track spend,
+                  avoid late fees with reminders, and earn rewards that lower payments while
+                  improving their Cred Score.
+                </p>
+                <ul className="mt-3 space-y-2 text-sm text-slate-700">
+                  <li>• Earn points by completing tasks and offers</li>
+                  <li>• Notes & reminders to avoid late payments</li>
+                  <li>• Cashback via affiliate links on transactions</li>
+                  <li>• Shortcut tiles on home/lock screen</li>
+                  <li>• Payment nudges, receipts & deep links</li>
+                  <li>• Undeletable presence in lock mode</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
 
       {/* BRAND SURFACES */}
       <ContentSection
