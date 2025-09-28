@@ -14,6 +14,60 @@ const Pill = ({ k, v }) => (
   </span>
 );
 
+// Reusable component for content sections with image
+const ContentSection = ({
+  id,
+  title,
+  description,
+  children,
+  imageSrc,
+  imageAlt,
+  fallbackSrc,
+  chips,
+}) => (
+  <section aria-labelledby={id} className="py-6">
+    <Container>
+      <div className="rounded-2xl border border-slate-200/70 bg-white/60 backdrop-blur-sm p-6 md:p-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+          {/* Left column: content */}
+          <div>
+            <h2 id={id} className="text-xl font-semibold text-slate-900">
+              {title}
+            </h2>
+            <p className="mt-2 text-slate-600">{description}</p>
+            {children}
+            {chips && (
+              <div role="list" className="mt-4 flex flex-wrap gap-3">
+                {chips.map((chip, index) => (
+                  <Chip key={index}>{chip}</Chip>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Right column: image */}
+          <figure className="w-full">
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className="w-full h-auto max-h-[420px] object-contain"
+              loading="lazy"
+              decoding="async"
+              onError={
+                fallbackSrc
+                  ? e => {
+                      e.currentTarget.src = fallbackSrc;
+                    }
+                  : undefined
+              }
+            />
+          </figure>
+        </div>
+      </div>
+    </Container>
+  </section>
+);
+
 export default function Revenues() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
@@ -104,99 +158,48 @@ export default function Revenues() {
       </section>
 
       {/* MONETIZE PARTNER CONTENT */}
-      <section className="py-6">
-        <Container>
-          <Card className="p-6 md:p-8">
-            <div className="grid gap-6 md:grid-cols-2">
-              <div>
-                <h3 className="text-xl font-semibold text-slate-900">Monetize partner content</h3>
-                <p className="mt-2 text-slate-600">
-                  Feature relevant partner apps and bundles. Earn per install, engagement or
-                  purchase — rewards can reduce weekly payments.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Chip>Offerwall</Chip>
-                  <Chip>App bundles</Chip>
-                  <Chip>Rewards feed</Chip>
-                  <Chip>Co-branded flows</Chip>
-                </div>
-              </div>
-              <div className="flex justify-center lg:justify-end items-center">
-                <img
-                  src="/images/monetize-partner-content.svg"
-                  alt="Partner apps and content surfaces used for additional monetization"
-                  loading="lazy"
-                  decoding="async"
-                  className="block w-full max-w-[min(560px,38vw)] md:max-w-[42vw] lg:max-w-[520px] xl:max-w-[580px] h-auto object-contain select-none pointer-events-none"
-                />
-              </div>
-            </div>
-          </Card>
-        </Container>
-      </section>
+      <ContentSection
+        id="mpc-title"
+        title="Monetize partner content"
+        description="Feature relevant partner apps and bundles. Earn per install, engagement or purchase — rewards can reduce weekly payments."
+        imageSrc="/images/monetize-partner-content.svg"
+        imageAlt="Example of partner offer card – Yango Drive with rating and rewards"
+        chips={["Offerwall", "App bundles", "Rewards feed", "Co-branded flows"]}
+      />
 
-      {/* DOYU APP + BRAND SURFACES */}
-      <section className="py-6">
-        <Container>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="p-6 md:p-8">
-              <h3 className="text-xl font-semibold text-slate-900">GetMobi "Doyu" app</h3>
-              <p className="mt-2 text-slate-600">
-                Built-in payment app with an ecosystem of offers & rewards. Users can track spend,
-                avoid late fees with reminders, and earn rewards that lower payments while improving
-                their Cred Score.
-              </p>
-              <ul className="mt-3 space-y-2 text-sm text-slate-700">
-                <li>• Earn points by completing tasks and offers</li>
-                <li>• Notes & reminders to avoid late payments</li>
-                <li>• Cashback via affiliate links on transactions</li>
-                <li>• Shortcut tiles on home/lock screen</li>
-                <li>• Payment nudges, receipts & deep links</li>
-                <li>• Undeletable presence in lock mode</li>
-              </ul>
-              <div className="mt-6 flex justify-center lg:justify-end items-center">
-                <div className="doyu-illustration mx-auto lg:mx-0 shrink-0">
-                  <img
-                    src="/images/doyu-app-mobile.svg"
-                    onError={e => {
-                      e.currentTarget.src = "/images/doyu-app-mobile.png";
-                    }}
-                    alt="GetMobi Doyu app preview"
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(min-width:1024px) 280px, 40vw"
-                    className="doyu-img h-auto w-[min(280px,40vw)] max-w-[280px] object-contain select-none pointer-events-none"
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="p-6 md:p-8">
-              <h3 className="text-xl font-semibold text-slate-900">Brand surfaces</h3>
-              <p className="mt-2 text-slate-600">
-                Smartphone branding with wallpaper presets and alert messages, fully compliant and
-                reversible.
-              </p>
-              <ul className="mt-3 space-y-2 text-sm text-slate-700">
-                <li>• Wallpaper setting packages</li>
-                <li>• Lock-screen alerts</li>
-                <li>• Whitelist critical apps</li>
-              </ul>
-              <div className="mt-6 flex justify-center lg:justify-end items-center">
-                <div className="brand-illustration mx-auto lg:mx-0 shrink-0">
-                  <img
-                    src="/images/brand-surfaces.svg"
-                    alt="Brand surfaces: wallpaper presets and compliant alert messages"
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(min-width:1024px) 360px, 45vw"
-                    className="brand-img h-auto w-[min(360px,45vw)] max-w-[360px] object-contain select-none pointer-events-none"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      {/* GETMOBI DOYU APP */}
+      <ContentSection
+        id="doyu-app-title"
+        title='GetMobi "Doyu" app'
+        description="Built-in payment app with an ecosystem of offers & rewards. Users can track spend, avoid late fees with reminders, and earn rewards that lower payments while improving their Cred Score."
+        imageSrc="/images/doyu-app-mobile.svg"
+        imageAlt="GetMobi Doyu app preview showing payment interface and rewards system"
+        fallbackSrc="/images/doyu-app-mobile.png"
+      >
+        <ul className="mt-3 space-y-2 text-sm text-slate-700">
+          <li>• Earn points by completing tasks and offers</li>
+          <li>• Notes & reminders to avoid late payments</li>
+          <li>• Cashback via affiliate links on transactions</li>
+          <li>• Shortcut tiles on home/lock screen</li>
+          <li>• Payment nudges, receipts & deep links</li>
+          <li>• Undeletable presence in lock mode</li>
+        </ul>
+      </ContentSection>
+
+      {/* BRAND SURFACES */}
+      <ContentSection
+        id="brand-surfaces-title"
+        title="Brand surfaces"
+        description="Smartphone branding with wallpaper presets and alert messages, fully compliant and reversible."
+        imageSrc="/images/brand-surfaces.svg"
+        imageAlt="Brand surfaces: wallpaper presets and compliant alert messages"
+      >
+        <ul className="mt-3 space-y-2 text-sm text-slate-700">
+          <li>• Wallpaper setting packages</li>
+          <li>• Lock-screen alerts</li>
+          <li>• Whitelist critical apps</li>
+        </ul>
+      </ContentSection>
 
       {/* KPIs */}
       <section className="py-6">
