@@ -179,7 +179,7 @@ export default function GetMobiLandingRestyled() {
       <BrandsTicker />
 
       {/* BENEFITS INTRO */}
-      <section className="container mx-auto px-4 pt-6 md:pt-8 lg:pt-10">
+      <section id="overview" className="container mx-auto px-4 pt-6 md:pt-8 lg:pt-10">
         <Container className="text-center">
           <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900">
             Discover the Benefits of GetMobi
@@ -230,7 +230,10 @@ export default function GetMobiLandingRestyled() {
       <section className="pb-10">
         <Container>
           <Card className="p-6 md:p-10">
-            <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900 text-center">
+            <h3
+              id="use-cases"
+              className="text-3xl md:text-5xl font-extrabold text-slate-900 text-center"
+            >
               How it works
             </h3>
             <p className="mt-2 text-center text-slate-600">
