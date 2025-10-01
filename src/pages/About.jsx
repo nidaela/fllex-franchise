@@ -22,13 +22,6 @@ const StatPill = ({ k, v }) => (
   </span>
 );
 
-const LogoTile = ({ children = "Logo" }) => (
-  <div className="h-20 rounded-2xl border border-slate-200 bg-white shadow-sm grid place-items-center text-slate-400">
-    {" "}
-    {children}{" "}
-  </div>
-);
-
 const TeamCard = ({ name, role, bio, photo, linkedin }) => (
   <article>
     <Card className="p-6 md:p-8">
@@ -249,28 +242,6 @@ export default function About() {
                 </a>
               </Card>
             </div>
-          </Card>
-        </Container>
-      </section>
-
-      {/* TRUSTED BY PARTNERS */}
-      <section className="py-6">
-        <Container>
-          <Card className="p-6 md:p-8">
-            <h3 className="text-3xl font-extrabold text-slate-900">Trusted by partners</h3>
-            <p className="mt-1 text-slate-600">Logos are monochrome – hover to reveal notes.</p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
-              <LogoTile>Logo 1</LogoTile>
-              <LogoTile>Logo 2</LogoTile>
-              <LogoTile>Logo 3</LogoTile>
-              <LogoTile>Logo 4</LogoTile>
-              <LogoTile>Logo 5</LogoTile>
-              <LogoTile>Logo 6</LogoTile>
-            </div>
-            <blockquote className="mt-8 italic text-slate-700">
-              "GetMobi helped us scale financing while keeping risk in check."
-            </blockquote>
-            <div className="text-sm text-slate-500">Name – Role – Company</div>
           </Card>
         </Container>
       </section>
