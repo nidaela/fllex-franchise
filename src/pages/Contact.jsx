@@ -70,19 +70,21 @@ export default function Contact() {
               </Card>
             </div>
 
-            {/* Right callout */}
-            <Card className="p-6">
-              <div className="text-slate-500 text-sm">Prefer a call instead</div>
-              <div className="mt-3">
-                <PrimaryBtn>Book a demo</PrimaryBtn>
-              </div>
-              <div className="mt-3 text-sm text-slate-600">
-                Or email us at{" "}
-                <a className="underline" href="mailto:hello@getmobi.me">
-                  hello@getmobi.me
-                </a>
-              </div>
-            </Card>
+            {/* Aside / Ilustración decorativa */}
+            <figure
+              aria-hidden="true"
+              className="w-full h-full min-h-[280px] md:min-h-[360px] lg:min-h-[420px]"
+            >
+              <img
+                src="/images/get-in-touch.svg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
+                className="w-full h-auto object-contain"
+                sizes="(min-width: 1024px) 520px, (min-width: 768px) 420px, 100vw"
+              />
+            </figure>
           </div>
         </Container>
       </section>
