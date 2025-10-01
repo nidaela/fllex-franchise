@@ -10,42 +10,63 @@ import {
   SiVivo,
 } from "react-icons/si";
 
-// BrandItem component with fallback SVG support
-function BrandItem({ name, Icon, fallbackSrc }) {
+// 1) IMPORTS SEGUROS
+// Usa rutas relativas si no existe alias @
+import InfinixIcon from "../../../logos/infinix.svg?component";
+import TecnoIcon from "../../../logos/tecno.svg?component";
+import RealmeIcon from "../../../logos/realme.svg?component";
+
+// Fallbacks en /public/logos por si el import de componente falla en tiempo de ejecución:
+const FALLBACKS = {
+  infinix: "/logos/infinix.svg",
+  tecno: "/logos/tecno.svg",
+  realme: "/logos/realme.svg",
+};
+
+// 2) RENDER SEGURO (try/catch + fallback IMG)
+function BrandIcon({ Icon, name, fallback }) {
+  try {
+    if (Icon && typeof Icon === "function") {
+      return <Icon role="img" aria-label={name} className="brand-logo" />;
+    }
+  } catch (e) {
+    console.warn(`SVG component failed for ${name}, using IMG fallback.`, e);
+  }
+  // fallback img siempre presente
   return (
-    <li className="group flex items-center justify-center">
-      {Icon ? (
-        <Icon
-          aria-label={name}
-          className="h-12 md:h-14 lg:h-16 text-slate-500 hover:text-slate-700 transition-colors opacity-70"
-          role="img"
-        />
-      ) : (
-        <img
-          src={fallbackSrc}
-          alt={name}
-          className="h-12 md:h-14 lg:h-16 w-auto max-h-16 object-contain transition-opacity duration-200 group-hover:opacity-100 opacity-70"
-          loading="lazy"
-          decoding="async"
-        />
-      )}
+    <img
+      loading="lazy"
+      decoding="async"
+      alt={name}
+      src={fallback}
+      className="brand-logo brand-logo--img"
+    />
+  );
+}
+
+// BrandItem component with fallback SVG support
+function BrandItem({ name, Icon, fallback }) {
+  return (
+    <li className="brand-item">
+      <BrandIcon Icon={Icon} name={name} fallback={fallback} />
     </li>
   );
 }
 
-// Define the list of brands with proper icon mappings
+// 3) ARRAY BRANDS: componente + fallback url SIEMPRE
 const BRANDS = [
   { name: "Apple", Icon: SiApple },
   { name: "Samsung", Icon: SiSamsung },
   { name: "Xiaomi", Icon: SiXiaomi },
   { name: "Huawei", Icon: SiHuawei },
-  { name: "Honor", Icon: SiHonor, fallbackSrc: "/logos/honor.svg" },
+  { name: "Honor", Icon: SiHonor, fallback: "/logos/honor.svg" },
   { name: "Nokia", Icon: SiNokia },
   { name: "OPPO", Icon: SiOppo },
-  { name: "Infinix", Icon: null, fallbackSrc: "/logos/infinix.svg" },
-  { name: "TECNO", Icon: null, fallbackSrc: "/logos/tecno.svg" },
-  { name: "realme", Icon: null, fallbackSrc: "/logos/realme.svg" },
-  { name: "Lenovo", Icon: SiLenovo, fallbackSrc: "/logos/lenovo.svg" },
+  // Asegura estos tres con Icon + fallback
+  { name: "Infinix", Icon: InfinixIcon, fallback: FALLBACKS.infinix },
+  { name: "TECNO", Icon: TecnoIcon, fallback: FALLBACKS.tecno },
+  { name: "realme", Icon: RealmeIcon, fallback: FALLBACKS.realme },
+  { name: "Lenovo", Icon: SiLenovo, fallback: "/logos/lenovo.svg" },
   { name: "vivo", Icon: SiVivo },
 ];
 
@@ -77,15 +98,15 @@ export default function BrandsTicker() {
           <div className="brands-track" aria-hidden="true">
             {/* PISTA 1: reutiliza los componentes actuales */}
             <ul role="list" className="brands-row">
-              {items.map(({ name, Icon, fallbackSrc }) => (
-                <BrandItem key={`1-${name}`} name={name} Icon={Icon} fallbackSrc={fallbackSrc} />
+              {items.map(({ name, Icon, fallback }) => (
+                <BrandItem key={`1-${name}`} name={name} Icon={Icon} fallback={fallback} />
               ))}
             </ul>
 
             {/* PISTA 2: duplicada para bucle sin cortes */}
             <ul role="list" className="brands-row" aria-hidden="true">
-              {items.map(({ name, Icon, fallbackSrc }) => (
-                <BrandItem key={`2-${name}`} name={name} Icon={Icon} fallbackSrc={fallbackSrc} />
+              {items.map(({ name, Icon, fallback }) => (
+                <BrandItem key={`2-${name}`} name={name} Icon={Icon} fallback={fallback} />
               ))}
             </ul>
           </div>
