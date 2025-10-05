@@ -96,7 +96,7 @@ const teamMembers = [
     name: "Ikar Shlegel",
     role: "R&D engineer",
     bio: "Apple-certified engineer and MDM solutions expert across all OS and platforms.",
-    photo: null,
+    photo: "/images/Ikar-Shlegel.jpeg",
     linkedin: "https://www.linkedin.com/in/ikar-shlegel-85b298192/",
   },
   {
@@ -105,6 +105,27 @@ const teamMembers = [
     bio: "6 years of international go-to-market in B2B2C. Spanish speaker (critical for our launch in MX).",
     photo: "/images/georgy-nizhnichenko.jpeg",
     linkedin: "https://www.linkedin.com/in/georgy-nizhnichenko-3a2554335/",
+  },
+  {
+    name: "Oleg Radchenko",
+    role: "TBD",
+    bio: "Role description coming soon.",
+    photo: "/images/Oleg-Radchenko .jpeg",
+    linkedin: "https://www.linkedin.com/in/oleg-radchenko-b41889263/",
+  },
+  {
+    name: "Pavel Tratsiakou",
+    role: "TBD",
+    bio: "Role description coming soon.",
+    photo: "/images/Pavel-Tratsiakou.jpeg",
+    linkedin: "https://www.linkedin.com/in/mojnonejnee/",
+  },
+  {
+    name: "Vadim Kudryashov",
+    role: "TBD",
+    bio: "Role description coming soon.",
+    photo: "/images/Vadim-Kudryashov.jpeg",
+    linkedin: "https://www.linkedin.com/in/vadimkudryashov-it/",
   },
 ];
 
