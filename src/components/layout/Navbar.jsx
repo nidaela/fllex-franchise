@@ -27,11 +27,16 @@ export default function Navbar() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="flex h-14 items-center justify-between">
           {/* Logo */}
-          <NavLink to="/" className="flex items-center gap-2">
-            <div className="size-8 rounded-full bg-black text-white grid place-items-center font-bold">
-              GM
-            </div>
-            <span className="font-semibold text-slate-900">GetMobi</span>
+          <NavLink to="/" aria-label="GetMobi – Home" className="inline-flex items-center">
+            <img
+              src="/GetMobi-logo.svg"
+              alt="GetMobi"
+              className="h-7 md:h-8 w-auto block"
+              loading="eager"
+              decoding="async"
+              width="0"
+              height="0"
+            />
           </NavLink>
 
           {/* Desktop links */}

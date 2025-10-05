@@ -25,11 +25,16 @@ export default function SiteFooter() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {/* Col 1: Logo */}
           <div className="flex flex-col gap-4">
-            <Link to="/" aria-label="GetMobi — Home" className="inline-flex items-center gap-2">
-              <div className="size-8 rounded-full bg-black text-white grid place-items-center font-bold">
-                GM
-              </div>
-              <span className="font-semibold text-slate-900">GetMobi</span>
+            <Link to="/" aria-label="GetMobi — Home" className="inline-flex items-center">
+              <img
+                src="/GetMobi-logo.svg"
+                alt="GetMobi"
+                className="h-7 w-auto block"
+                loading="lazy"
+                decoding="async"
+                width="0"
+                height="0"
+              />
             </Link>
           </div>
 
