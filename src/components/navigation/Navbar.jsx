@@ -1,70 +1,56 @@
 import { NavLink, Link } from "react-router-dom";
 
+const NAV = [
+  { to: "/", label: "Home" },
+  { to: "/revenues", label: "Get revenues" },
+  { to: "/lead-form", label: "Lead form" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+];
+
+const linkClasses = ({ isActive }) =>
+  [
+    // tamaño ligeramente mayor y color negro por defecto
+    "no-underline px-3 py-2 rounded-lg",
+    "text-[15px] sm:text-base font-medium",
+    "text-black/85 hover:text-black",
+
+    // interacción atractiva sin subrayar: pill sutil en hover
+    "hover:bg-slate-100",
+
+    // activo: resaltar página actual con pill y semibold
+    isActive ? "bg-slate-100 text-black font-semibold ring-1 ring-slate-200" : "",
+
+    // accesibilidad y UX
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500",
+    "focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+    "motion-safe:transition-colors motion-safe:duration-200",
+    "min-h-[44px] inline-flex items-center", // área táctil adecuada
+  ].join(" ");
+
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-30 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/50 border-b border-slate-200/60">
+    <header className="sticky top-0 z-50 bg-white border-b border-slate-200" role="banner">
       <div className="mx-auto max-w-6xl px-4 md:px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3" aria-label="GetMobi – Home">
           <div className="size-8 rounded-full bg-black text-white grid place-items-center font-bold">
             GM
           </div>
           <div className="font-semibold">GetMobi</div>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm">
-          {/* NEW: link to Locking Solution (Home) */}
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              `hover:text-ink ${isActive ? "text-ink font-semibold" : "text-slate-700"}`
-            }
-          >
-            Locking Solution
-          </NavLink>
-
-          {/* NEW: Get revenues link */}
-          <NavLink
-            to="/revenues"
-            className={({ isActive }) =>
-              `hover:text-ink ${isActive ? "text-ink font-semibold" : "text-slate-700"}`
-            }
-          >
-            Get revenues
-          </NavLink>
-
-          {/* Lead form link */}
-          <NavLink
-            to="/lead"
-            className={({ isActive }) =>
-              `hover:text-ink ${isActive ? "text-ink font-semibold" : "text-slate-700"}`
-            }
-          >
-            Lead form
-          </NavLink>
-
-          {/* keep other links */}
-          <NavLink
-            to="/about"
-            className={({ isActive }) =>
-              `hover:text-ink ${isActive ? "text-ink font-semibold" : "text-slate-700"}`
-            }
-          >
-            About
-          </NavLink>
-          <NavLink
-            to="/contact"
-            className={({ isActive }) =>
-              `hover:text-ink ${isActive ? "text-ink font-semibold" : "text-slate-700"}`
-            }
-          >
-            Contact
-          </NavLink>
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-6">
+          {NAV.map(item => (
+            <NavLink key={item.to} to={item.to} className={linkClasses} aria-label={item.label}>
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
 
         <Link
           to="/contact"
-          className="rounded-xl bg-black px-4 py-2 text-white text-sm font-semibold"
+          className="rounded-xl bg-black px-4 py-2 text-white text-sm font-semibold hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-opacity min-h-[44px] inline-flex items-center"
+          aria-label="Book a demo"
         >
           Book a demo
         </Link>

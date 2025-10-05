@@ -17,13 +17,33 @@ const landingAnchors = [
   // Anclas sólo cuando estás en "/"
 ];
 
+const linkClasses = ({ isActive }) =>
+  [
+    // tamaño ligeramente mayor y color negro por defecto
+    "no-underline px-3 py-2 rounded-lg",
+    "text-[15px] sm:text-base font-medium",
+    "text-black/85 hover:text-black",
+
+    // interacción atractiva sin subrayar: pill sutil en hover
+    "hover:bg-slate-100",
+
+    // activo: resaltar página actual con pill y semibold
+    isActive ? "bg-slate-100 text-black font-semibold ring-1 ring-slate-200" : "",
+
+    // accesibilidad y UX
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500",
+    "focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+    "motion-safe:transition-colors motion-safe:duration-200",
+    "min-h-[44px] inline-flex items-center", // área táctil adecuada
+  ].join(" ");
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const onLanding = pathname === "/";
 
   return (
-    <header className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <header className="sticky top-0 z-50 bg-white border-b border-slate-200" role="banner">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="flex h-14 items-center justify-between">
           {/* Logo */}
@@ -40,18 +60,9 @@ export default function Navbar() {
           </NavLink>
 
           {/* Desktop links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
             {links.map(({ to, label }) => (
-              <NavLink
-                key={to}
-                to={to}
-                className={({ isActive }) =>
-                  cx(
-                    "text-slate-700 hover:underline",
-                    isActive && "font-semibold text-slate-900 underline",
-                  )
-                }
-              >
+              <NavLink key={to} to={to} className={linkClasses} aria-label={label}>
                 {label}
               </NavLink>
             ))}
@@ -59,7 +70,12 @@ export default function Navbar() {
             {/* Anclas del landing: sólo visibles cuando estás en "/" */}
             {onLanding &&
               landingAnchors.map(({ href, label }) => (
-                <a key={href} href={href} className="text-slate-700 hover:underline">
+                <a
+                  key={href}
+                  href={href}
+                  className="no-underline px-3 py-2 rounded-lg text-[15px] sm:text-base font-medium text-black/85 hover:text-black hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-safe:transition-colors motion-safe:duration-200 min-h-[44px] inline-flex items-center"
+                  aria-label={label}
+                >
                   {label}
                 </a>
               ))}
@@ -67,8 +83,9 @@ export default function Navbar() {
 
           {/* CTA */}
           <NavLink
-            to="/contact#demo"
-            className="hidden lg:inline-flex items-center justify-center rounded-xl bg-black px-4 py-2 text-sm font-semibold text-white hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-slate-200"
+            to="/contact"
+            className="hidden lg:inline-flex items-center justify-center rounded-xl bg-black px-4 py-2 text-sm font-semibold text-white hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-opacity min-h-[44px]"
+            aria-label="Book a demo"
           >
             Book a demo
           </NavLink>
@@ -95,12 +112,13 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   cx(
-                    "block rounded-lg px-3 py-2 text-sm",
+                    "block rounded-lg px-3 py-2 text-[15px] font-medium min-h-[44px] inline-flex items-center no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-safe:transition-colors motion-safe:duration-200",
                     isActive
-                      ? "bg-slate-100 font-semibold text-slate-900"
-                      : "text-slate-700 hover:bg-slate-50",
+                      ? "bg-slate-100 font-semibold text-black ring-1 ring-slate-200"
+                      : "text-black/85 hover:text-black hover:bg-slate-100",
                   )
                 }
+                aria-label={label}
               >
                 {label}
               </NavLink>
@@ -111,15 +129,17 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                  className="block rounded-lg px-3 py-2 text-[15px] font-medium text-black/85 hover:text-black hover:bg-slate-100 min-h-[44px] inline-flex items-center no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-safe:transition-colors motion-safe:duration-200"
+                  aria-label={label}
                 >
                   {label}
                 </a>
               ))}
             <NavLink
-              to="/contact#demo"
+              to="/contact"
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-2 text-sm font-semibold text-white bg-black"
+              className="block rounded-lg px-3 py-2 text-sm font-semibold text-white bg-black hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-opacity min-h-[44px] inline-flex items-center no-underline"
+              aria-label="Book a demo"
             >
               Book a demo
             </NavLink>
