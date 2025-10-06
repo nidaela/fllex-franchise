@@ -1,5 +1,7 @@
 import React from "react";
 import Container from "@/components/ui/Container";
+import DeepDiveCards from "@/features/locking-solution/components/DeepDiveCards";
+import AudienceCard from "@/components/ui/AudienceCard";
 
 // Tailwind-only, no external deps. Drop this component into a React + Tailwind project.
 // Design goal: faithfully mirror the screenshots you shared while keeping the UI clean and responsive.
@@ -16,20 +18,51 @@ const Pill = ({ children }) => (
   </span>
 );
 
-const AudienceResult = ({ title, problem, solution, badge }) => (
-  <Card className="p-5">
-    <div className="font-semibold text-slate-900">{title}</div>
-    <div className="mt-2 text-sm text-slate-700">
-      <span className="font-semibold">Problem:</span> {problem}{" "}
-      <span className="font-semibold">Solution:</span> {solution}
-    </div>
-    {badge && (
-      <div className="mt-3 inline-flex rounded-full bg-lime-200/60 px-3 py-1 text-xs font-bold text-slate-800">
-        {badge}
-      </div>
-    )}
-  </Card>
-);
+// Mapping for audience cards to their corresponding deep dive sections
+const audienceMappings = [
+  {
+    title: "Retailers: Instant POS Financing",
+    problem: "High abandonment at checkout.",
+    solution: "Seamless lock enrollment.",
+    badge: "+18% conversion",
+    targetId: "role-retailers",
+  },
+  {
+    title: "Distributors: Inventory Risk Control",
+    problem: "Theft in transit.",
+    solution: "End-to-end tracking and lock.",
+    badge: "2.8x sell-through",
+    targetId: "role-distributors",
+  },
+  {
+    title: "Microfinance: Collection Efficiency",
+    problem: "Slow recoveries.",
+    solution: "Nudge notifications via lock screen.",
+    badge: "-34% NPL",
+    targetId: "role-microfinance",
+  },
+  {
+    title: "Banks: Default Mitigation",
+    problem: "Rising bad debt.",
+    solution: "Remote asset recovery.",
+    badge: "-32% defaults",
+    targetId: "role-banks",
+  },
+  {
+    title: "BNPL Providers: User Retention",
+    problem: "Churn on missed payments.",
+    solution: "Graduated engagement.",
+    badge: "74% on-time",
+    targetId: "role-bnpl",
+  },
+  {
+    title: "Telcos: Device Leasing",
+    problem: "Post-contract risks.",
+    solution: "Automated compliance locks.",
+    badge: "1.5x retention",
+    targetId: "role-telcos",
+  },
+];
 
 export default function GetMobiLockingSolutionPreview() {
   return (
@@ -194,178 +227,25 @@ export default function GetMobiLockingSolutionPreview() {
             Outcomes from pilots and implementations – numbers vary by market and underwriting.
           </p>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <AudienceResult
-              title="Retailers: Instant POS Financing"
-              problem="High abandonment at checkout."
-              solution="Seamless lock enrollment."
-              badge="+18% conversion"
-            />
-            <AudienceResult
-              title="Distributors: Inventory Risk Control"
-              problem="Theft in transit."
-              solution="End-to-end tracking and lock."
-              badge="2.8x sell-through"
-            />
-            <AudienceResult
-              title="Microfinance: Collection Efficiency"
-              problem="Slow recoveries."
-              solution="Nudge notifications via lock screen."
-              badge="-34% NPL"
-            />
-            <AudienceResult
-              title="Banks: Default Mitigation"
-              problem="Rising bad debt."
-              solution="Remote asset recovery."
-              badge="-32% defaults"
-            />
-            <AudienceResult
-              title="BNPL Providers: User Retention"
-              problem="Churn on missed payments."
-              solution="Graduated engagement."
-              badge="74% on-time"
-            />
-            <AudienceResult
-              title="Telcos: Device Leasing"
-              problem="Post-contract risks."
-              solution="Automated compliance locks."
-              badge="1.5x retention"
-            />
+            {audienceMappings.map((audience, index) => (
+              <AudienceCard
+                key={index}
+                title={audience.title}
+                problem={audience.problem}
+                solution={audience.solution}
+                badge={audience.badge}
+                targetId={audience.targetId}
+              />
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* Growth + Compliance sections */}
-      <section className="pb-8">
-        <Container>
-          <Card className="p-6 md:p-8">
-            <div className="grid gap-6 md:grid-cols-2">
-              <div>
-                <h3 className="text-xl font-semibold text-slate-900">
-                  Drive growth with smarter payment compliance
-                </h3>
-                <p className="mt-2 text-sm text-slate-600">
-                  Make smartphones affordable while keeping payments on track. With built-in
-                  "nudges" and partial lock options, customers are more likely to pay on time,
-                  cutting delinquency and bad debt. Say "yes" to twice as many buyers without adding
-                  risk.
-                </p>
-                <ul className="mt-4 space-y-2 text-sm text-slate-700">
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1">✓</span>
-                    <span>Friendly reminders that customers actually respond to</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1">✓</span>
-                    <span>Reversible lock – emergency calls and critical apps stay available</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1">✓</span>
-                    <span>Audit logs and evidence for disputes and chargebacks</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="flex items-center justify-center">
-                <img
-                  src="/images/payment-compliance.svg"
-                  alt="Payment compliance with reminders and logs"
-                  loading="lazy"
-                  decoding="async"
-                  sizes="(max-width: 768px) 42vw, (max-width: 1200px) 32vw, 28vw"
-                  className="lock-illustration"
-                />
-              </div>
-            </div>
-          </Card>
-
-          <div className="mt-6 grid gap-6">
-            <Card className="p-6 md:p-8">
-              <div className="grid gap-6 md:grid-cols-2">
-                <div className="flex items-center justify-center">
-                  <img
-                    src="/images/eliminate-default-risk.svg"
-                    alt="Eliminate default risk with device-as-collateral protection"
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(max-width: 768px) 42vw, (max-width: 1200px) 32vw, 28vw"
-                    className="lock-illustration"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-900">
-                    Eliminate default risk. Protect every loan.
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600">
-                    With secure mobile device control, the smartphone itself becomes your
-                    collateral. That means fewer defaults, stronger cash flow, and the ability to
-                    offer more competitive rates with confidence.
-                  </p>
-                  <ul className="mt-4 space-y-2 text-sm text-slate-700">
-                    <li className="flex items-start gap-2">
-                      <span className="mt-1">✓</span>
-                      <span>Improve payment collection</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="mt-1">✓</span>
-                      <span>Lower lending costs</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="mt-1">✓</span>
-                      <span>Eliminate fraud and device resale risk</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </Card>
-          </div>
-        </Container>
-      </section>
-
-      {/* Corporate fleet block */}
-      <section className="pb-12">
-        <Container>
-          <Card className="p-6 md:p-8">
-            <div className="grid gap-6 md:grid-cols-2">
-              <div>
-                <h3 className="text-2xl font-extrabold text-slate-900">
-                  Corporate device fleet management
-                </h3>
-                <p className="mt-2 text-sm text-slate-600">
-                  GetMobi gives enterprises end-to-end protection for fleets, ensuring smartphones
-                  remain factory reset-resistant and tamper-proof. Control inventory across kiosks,
-                  call centers, and mixed use cases without eroding trust.
-                </p>
-                <ul className="mt-4 space-y-2 text-sm text-slate-700">
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1">✓</span>
-                    <span>Stop chip swapping and grey-market resale</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1">✓</span>
-                    <span>Lost mode, partial lock, and device recovery</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-1">✓</span>
-                    <span>Compliance and control over owned and BYOD fleets</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="flex items-center justify-center">
-                <img
-                  src="/images/fleet-management.svg"
-                  alt="Corporate device fleet management with tamper-proof protection"
-                  loading="lazy"
-                  decoding="async"
-                  sizes="(max-width: 768px) 42vw, (max-width: 1200px) 32vw, 28vw"
-                  className="lock-illustration"
-                />
-              </div>
-            </div>
-          </Card>
-        </Container>
-      </section>
+      {/* Deep-Dive Cards */}
+      <DeepDiveCards />
 
       {/* Contact / Demo */}
-      <section id="contact" className="pb-16">
+      <section id="contact" className="mt-16 md:mt-20 pb-16">
         <Container>
           <Card className="p-6 md:p-8">
             <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">

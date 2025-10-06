@@ -152,12 +152,14 @@ npm run test -- --run
 ## 📦 Dependencies
 
 ### Runtime
+
 - React 19+ with React DOM
 - React Router DOM for routing
 - Axios for HTTP requests
 - clsx for conditional classes
 
 ### Development
+
 - Vite with React SWC plugin
 - TailwindCSS for styling
 - ESLint + Prettier for code quality

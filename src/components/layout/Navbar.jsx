@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import LockingSolutionDropdown from "@/components/ui/LockingSolutionDropdown";
 
 const cx = (...c) => c.filter(Boolean).join(" ");
 
 const links = [
   // Rutas de páginas creadas
   { to: "/", label: "Home" },
-  { to: "/locking-solution", label: "Locking Solution" },
   { to: "/revenues", label: "Get revenues" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
@@ -61,11 +61,22 @@ export default function Navbar() {
 
           {/* Desktop links */}
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
-            {links.map(({ to, label }) => (
-              <NavLink key={to} to={to} className={linkClasses} aria-label={label}>
-                {label}
-              </NavLink>
-            ))}
+            {/* Home */}
+            <NavLink key="/" to="/" className={linkClasses} aria-label="Home">
+              Home
+            </NavLink>
+
+            {/* Locking Solution Dropdown */}
+            <LockingSolutionDropdown />
+
+            {/* Rest of the links */}
+            {links
+              .filter(link => link.to !== "/")
+              .map(({ to, label }) => (
+                <NavLink key={to} to={to} className={linkClasses} aria-label={label}>
+                  {label}
+                </NavLink>
+              ))}
 
             {/* Anclas del landing: sólo visibles cuando estás en "/" */}
             {onLanding &&
@@ -105,24 +116,50 @@ export default function Navbar() {
       {open && (
         <div className="lg:hidden border-t border-slate-200 bg-white">
           <div className="mx-auto max-w-6xl px-4 py-3 space-y-2">
-            {links.map(({ to, label }) => (
-              <NavLink
-                key={to}
-                to={to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  cx(
-                    "block rounded-lg px-3 py-2 text-[15px] font-medium min-h-[44px] inline-flex items-center no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-safe:transition-colors motion-safe:duration-200",
-                    isActive
-                      ? "bg-slate-100 font-semibold text-black ring-1 ring-slate-200"
-                      : "text-black/85 hover:text-black hover:bg-slate-100",
-                  )
-                }
-                aria-label={label}
-              >
-                {label}
-              </NavLink>
-            ))}
+            {/* Home */}
+            <NavLink
+              key="/"
+              to="/"
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                cx(
+                  "block rounded-lg px-3 py-2 text-[15px] font-medium min-h-[44px] inline-flex items-center no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-safe:transition-colors motion-safe:duration-200",
+                  isActive
+                    ? "bg-slate-100 font-semibold text-black ring-1 ring-slate-200"
+                    : "text-black/85 hover:text-black hover:bg-slate-100",
+                )
+              }
+              aria-label="Home"
+            >
+              Home
+            </NavLink>
+
+            {/* Mobile Locking Solution Dropdown */}
+            <div onClick={() => setOpen(false)}>
+              <LockingSolutionDropdown />
+            </div>
+
+            {/* Rest of the links */}
+            {links
+              .filter(link => link.to !== "/")
+              .map(({ to, label }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) =>
+                    cx(
+                      "block rounded-lg px-3 py-2 text-[15px] font-medium min-h-[44px] inline-flex items-center no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white motion-safe:transition-colors motion-safe:duration-200",
+                      isActive
+                        ? "bg-slate-100 font-semibold text-black ring-1 ring-slate-200"
+                        : "text-black/85 hover:text-black hover:bg-slate-100",
+                    )
+                  }
+                  aria-label={label}
+                >
+                  {label}
+                </NavLink>
+              ))}
             {onLanding &&
               landingAnchors.map(({ href, label }) => (
                 <a
