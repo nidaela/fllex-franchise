@@ -282,7 +282,7 @@ export default function GetMobiLandingRestyled() {
               </div>
             </div>
             {/* Right column: Globe visual */}
-            <figure className="relative rounded-xl border border-dashed border-slate-200 bg-white/60 p-3 md:p-5">
+            <figure className="relative rounded-xl bg-white/60 p-3 md:p-5 border-none outline-none shadow-none">
               <img
                 src="/images/world-globe.png"
                 alt="Global presence map: LATAM, Europe, Middle A (schematic globe with territories)"
