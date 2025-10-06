@@ -55,103 +55,114 @@ export default function GetMobiLockingSolutionPreview() {
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* Hero */}
       <main id="main">
-        <section
-          aria-labelledby="locking-hero-title"
-          className="relative mx-auto w-full max-w-7xl px-6 md:px-8 min-h-[calc(100svh-88px)] grid grid-cols-1 md:grid-cols-2 items-center gap-x-12 gap-y-12"
-        >
-          {/* Texto */}
-          <div>
-            <p className="mb-4 text-sm font-medium text-slate-500">Device financing platform</p>
-            <h1
-              id="locking-hero-title"
-              className="text-balance text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900"
-            >
-              Locking solution for <br className="hidden sm:block" /> device financing
-            </h1>
-            <p className="mt-5 max-w-[70ch] text-lg text-slate-600">
-              Turn device financing into a growth engine. GetMobi secures every loan with smart
-              device control, payment compliance, and friendly reminders. Approve more buyers, cut
-              delinquency, and protect margins without adding risk.
-            </p>
+        <section aria-labelledby="locking-hero-title" className="w-full bg-transparent">
+          <div className="container mx-auto max-w-6xl px-4 md:px-6 py-16 md:py-20 lg:py-24">
+            <div className="grid grid-cols-12 items-center gap-y-10 md:gap-12">
+              {/* Columna texto */}
+              <div className="col-span-12 md:col-span-6 lg:col-span-6">
+                <p className="mb-4 text-sm font-medium text-slate-500">Device financing platform</p>
+                <h1
+                  id="locking-hero-title"
+                  className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight text-slate-900 mb-6"
+                >
+                  <span className="whitespace-nowrap">Locking solution for</span>
+                  <br className="hidden md:block" />{" "}
+                  <span className="whitespace-nowrap">device financing</span>
+                </h1>
+                <p className="mt-3 text-slate-600">
+                  Turn device financing into a growth engine. GetMobi secures every loan with smart
+                  device control, payment compliance, and friendly reminders. Approve more buyers,
+                  cut delinquency, and protect margins without adding risk.
+                </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="/lead-form"
-                className="inline-flex items-center justify-center rounded-xl bg-slate-900 px-5 py-3 text-base font-semibold text-white shadow-sm transition
-                           hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/60 focus-visible:ring-offset-2"
-                aria-label="Book a demo"
-              >
-                Book a demo
-              </a>
-              {/* ⛔️ Eliminado el botón secundario "Learn more on getmobi.me" */}
+                <div className="mt-5 flex flex-wrap items-center gap-4 mb-8">
+                  <a
+                    href="/lead-form"
+                    className="inline-flex items-center rounded-xl px-5 py-2.5 text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/60 focus-visible:ring-offset-2"
+                    aria-label="Book a demo"
+                  >
+                    Book a demo
+                  </a>
+                </div>
+
+                {/* Stats mejoradas */}
+                <ul
+                  role="list"
+                  aria-label="Key outcomes"
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
+                >
+                  {/* Card 1 */}
+                  <li
+                    className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
+                               focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
+                    aria-labelledby="stat-on-time"
+                    aria-describedby="desc-on-time"
+                    tabIndex={0}
+                  >
+                    <p
+                      id="stat-on-time"
+                      className="text-2xl sm:text-3xl font-extrabold text-slate-900"
+                    >
+                      <span className="sr-only">Up to</span> up to <strong>70%</strong>
+                    </p>
+                    <p id="desc-on-time" className="mt-1 text-sm sm:text-base text-slate-600">
+                      Increase on-time payments
+                    </p>
+                  </li>
+
+                  {/* Card 2 */}
+                  <li
+                    className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
+                               focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
+                    aria-labelledby="stat-default"
+                    aria-describedby="desc-default"
+                    tabIndex={0}
+                  >
+                    <p
+                      id="stat-default"
+                      className="text-2xl sm:text-3xl font-extrabold text-slate-900"
+                    >
+                      −<strong>50%</strong>
+                    </p>
+                    <p id="desc-default" className="mt-1 text-sm sm:text-base text-slate-600">
+                      Default reduction
+                    </p>
+                  </li>
+
+                  {/* Card 3 */}
+                  <li
+                    className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
+                               focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
+                    aria-labelledby="stat-golive"
+                    aria-describedby="desc-golive"
+                    tabIndex={0}
+                  >
+                    <p
+                      id="stat-golive"
+                      className="text-2xl sm:text-3xl font-extrabold text-slate-900"
+                    >
+                      in <strong>weeks</strong>
+                    </p>
+                    <p id="desc-golive" className="mt-1 text-sm sm:text-base text-slate-600">
+                      Go-live
+                    </p>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Columna imagen */}
+              <div className="col-span-12 md:col-span-6 lg:col-span-6 flex justify-center md:justify-end">
+                <div className="relative w-full md:w-[120%] lg:w-[130%] xl:w-[140%]">
+                  <img
+                    src="/images/locking-solution-hero.svg"
+                    alt="Unlocked smartphone illustrating secure device financing"
+                    className="block h-auto object-contain aspect-auto mx-auto w-full"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+              </div>
             </div>
-
-            {/* Stats mejoradas */}
-            <ul
-              role="list"
-              aria-label="Key outcomes"
-              className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
-            >
-              {/* Card 1 */}
-              <li
-                className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
-                           focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
-                aria-labelledby="stat-on-time"
-                aria-describedby="desc-on-time"
-                tabIndex={0}
-              >
-                <p id="stat-on-time" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  <span className="sr-only">Up to</span> up to <strong>70%</strong>
-                </p>
-                <p id="desc-on-time" className="mt-1 text-sm sm:text-base text-slate-600">
-                  Increase on-time payments
-                </p>
-              </li>
-
-              {/* Card 2 */}
-              <li
-                className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
-                           focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
-                aria-labelledby="stat-default"
-                aria-describedby="desc-default"
-                tabIndex={0}
-              >
-                <p id="stat-default" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  −<strong>50%</strong>
-                </p>
-                <p id="desc-default" className="mt-1 text-sm sm:text-base text-slate-600">
-                  Default reduction
-                </p>
-              </li>
-
-              {/* Card 3 */}
-              <li
-                className="rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-sm shadow-sm px-5 py-6 sm:px-6
-                           focus-within:ring-2 focus-within:ring-slate-900/10 hover:shadow-md transition min-h-[120px] sm:min-h-[132px] flex flex-col justify-center"
-                aria-labelledby="stat-golive"
-                aria-describedby="desc-golive"
-                tabIndex={0}
-              >
-                <p id="stat-golive" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                  in <strong>weeks</strong>
-                </p>
-                <p id="desc-golive" className="mt-1 text-sm sm:text-base text-slate-600">
-                  Go-live
-                </p>
-              </li>
-            </ul>
-          </div>
-
-          {/* Ilustración, sin contenedor de tarjeta */}
-          <div className="relative p-0">
-            <img
-              src="/images/locking-solution-hero.svg"
-              alt="Unlocked smartphone illustrating secure device financing"
-              decoding="async"
-              loading="eager"
-              className="block w-full h-auto max-h-[640px] object-contain"
-              sizes="(min-width:1024px) 560px, (min-width:768px) 48vw, 92vw"
-            />
           </div>
         </section>
       </main>
