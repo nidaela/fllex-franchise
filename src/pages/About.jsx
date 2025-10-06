@@ -133,18 +133,29 @@ export default function About() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* HERO */}
-      <section className="pt-10 pb-8">
+      <section
+        id="about-hero"
+        className="min-h-screen pt-24 md:pt-24 pb-12 md:pb-16 bg-transparent"
+        aria-labelledby="about-hero-title"
+      >
         <Container>
-          <div className="grid gap-8 md:gap-10 md:grid-cols-2">
-            <div>
-              <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight">
+          <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8 md:gap-12">
+            {/* Columna de texto */}
+            <div className="md:col-span-6 md:self-start md:mt-4 lg:mt-6">
+              <h1
+                id="about-hero-title"
+                className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight"
+              >
                 About GetMobi
               </h1>
               <p className="mt-4 text-slate-600 text-lg">
                 We power smartphone financing with device lock tech that cuts loss and boosts
                 on-time payments across iOS and Android.
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <nav
+                className="mt-6 flex flex-wrap items-center gap-3"
+                aria-label="About primary actions"
+              >
                 <a
                   className="rounded-xl bg-black px-4 py-2 text-white text-sm font-semibold"
                   href="#contact"
@@ -157,17 +168,20 @@ export default function About() {
                 >
                   See results
                 </a>
-              </div>
+              </nav>
             </div>
-            <figure className="flex justify-center md:justify-end">
+
+            {/* Columna de imagen */}
+            <div className="md:col-span-6 flex justify-center md:justify-end md:self-end md:mt-12 lg:mt-16">
               <img
                 src="/images/about-getmobi.svg"
-                alt="Reduce risk, increase on-time payments with device-lock tech"
+                alt="Illustration of device lock dashboard showing smartphone financing solutions"
                 loading="eager"
+                fetchPriority="high"
                 decoding="async"
-                className="w-full h-auto max-w-[580px] mx-auto md:mx-0 object-contain select-none pointer-events-none"
+                className="w-full h-auto max-w-[520px] object-contain mx-auto md:mx-0 select-none pointer-events-none"
               />
-            </figure>
+            </div>
           </div>
         </Container>
       </section>
