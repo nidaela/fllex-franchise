@@ -20,8 +20,8 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Tono gris que ya usan los logos correctos */
-  --brand-logo-color: hsl(220 9% 55%);
+  /* Tono gris unificado para todos los logos del carrusel */
+  --brand-logo-color: #cbd5e1; /* ~ slate-300, más claro */
   /* Alto responsivo ya usado por el resto */
   --brand-logo-h: clamp(48px, 5.5vw, 64px);
 }
@@ -122,32 +122,67 @@ html:focus-within {
   justify-content: center;
 }
 
-/* Altura y color de todos los logos (SVG e IMG) */
-.brand-logo {
+/* ===== ESTILOS ESPECÍFICOS PARA CARRUSEL DE MARCAS ===== */
+
+/* Scope al carrusel de marcas para evitar colisiones globales */
+.brands-row .brand-logo,
+.brands-row .brand-logo svg,
+.brands-row .brand-logo path,
+.brands-row .brand-logo polygon,
+.brands-row .brand-logo g {
   height: var(--brand-logo-h, clamp(28px, 5vw, 40px));
   width: auto;
-  color: hsl(220 9% 55%); /* gris usado por el resto */
+  color: var(--brand-logo-color, #cbd5e1);
+  fill: currentColor;
+  stroke: none;
   display: inline-block;
+  opacity: 0.95;
 }
 
-/* Asegura que los nodos internos del SVG hereden el color */
-.brand-logo svg,
-.brand-logo path,
-.brand-logo rect,
-.brand-logo polygon,
-.brand-logo g {
-  fill: currentColor !important;
-  stroke: none !important;
+/* Los elementos rect no deben tener altura fija para mantener sus proporciones */
+.brands-row .brand-logo rect {
+  height: auto;
+  width: auto;
+  color: var(--brand-logo-color, #cbd5e1);
+  fill: currentColor;
+  stroke: none;
+  display: inline-block;
+  opacity: 0.95;
 }
 
-/* Solo para IMG (fallback), igualar tono gris si quedaran en uso en el futuro) */
-.brand-logo--img {
-  filter: grayscale(1) brightness(0.9) contrast(1.05);
+/* Asegurar que todos los elementos rect dentro del SVG sean visibles */
+.brands-row .brand-logo svg rect,
+.brands-row .brand-logo svg g rect {
+  height: auto !important;
+  width: auto !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  fill: var(--brand-logo-color, #cbd5e1) !important;
+  color: var(--brand-logo-color, #cbd5e1) !important;
 }
 
-/* (Opcional) hover suave, sin cambiar tamaño */
-.brand-item:hover .brand-logo {
-  opacity: 0.9;
+/* Fallback <img> (cuando un SVG no puede importarse como componente) */
+.brands-row .brand-logo--img {
+  height: var(--brand-logo-h, clamp(28px, 5vw, 40px));
+  width: auto;
+  /* Aproxima el mismo gris del vector */
+  filter: grayscale(1) brightness(0.85);
+  opacity: 0.95;
+}
+
+/* Interacción coherente */
+.brands-row .brand-logo,
+.brands-row .brand-logo--img {
+  transition:
+    transform 200ms ease,
+    opacity 200ms ease;
+}
+
+.brands-row .brand-logo:hover,
+.brands-row .brand-logo--img:hover {
+  transform: translateY(-1px);
+  opacity: 1;
 }
 
 /* ===== Benefit Cards Accessibility ===== */

@@ -12,22 +12,50 @@ import {
 
 // 1) IMPORTS SEGUROS
 // Usa rutas relativas si no existe alias @
-import InfinixIcon from "../../../logos/infinix.svg?component";
-import TecnoIcon from "../../../logos/tecno.svg?component";
-import RealmeIcon from "../../../logos/realme.svg?component";
+import InfinixIcon from "../../../logos/infinix.svg?react";
+import TecnoIcon from "../../../logos/tecno.svg?react";
+import RealmeIcon from "../../../logos/realme.svg?react";
 
 // Fallbacks en /public/logos por si el import de componente falla en tiempo de ejecución:
 const FALLBACKS = {
-  infinix: "/logos/infinix.svg",
+  infinix: "/logos/infinix-fixed.svg",
   tecno: "/logos/tecno.svg",
   realme: "/logos/realme.svg",
 };
 
 // 2) RENDER SEGURO (try/catch + fallback IMG)
 function BrandIcon({ Icon, name, fallback }) {
+  // Para Infinix, usar directamente el fallback SVG para asegurar que las letras "i" se muestren
+  if (name === "Infinix") {
+    return (
+      <img
+        loading="lazy"
+        decoding="async"
+        alt={name}
+        src={fallback}
+        className="brand-logo brand-logo--img h-8 md:h-9"
+        style={{
+          height: "32px",
+          width: "auto",
+        }}
+      />
+    );
+  }
+
   try {
     if (Icon && typeof Icon === "function") {
-      return <Icon role="img" aria-label={name} className="brand-logo" />;
+      return (
+        <Icon
+          role="img"
+          aria-label={name}
+          className="brand-logo h-8 md:h-9"
+          style={{
+            color: "#cbd5e1",
+            fill: "currentColor",
+            stroke: "none",
+          }}
+        />
+      );
     }
   } catch (e) {
     console.warn(`SVG component failed for ${name}, using IMG fallback.`, e);
@@ -39,7 +67,11 @@ function BrandIcon({ Icon, name, fallback }) {
       decoding="async"
       alt={name}
       src={fallback}
-      className="brand-logo brand-logo--img"
+      className="brand-logo brand-logo--img h-8 md:h-9"
+      style={{
+        filter: "grayscale(1) brightness(0.85)",
+        opacity: 0.95,
+      }}
     />
   );
 }
@@ -112,6 +144,31 @@ export default function BrandsTicker() {
           </div>
         </div>
       </div>
+
+      {/* CSS específico para forzar el color correcto */}
+      <style>{`
+        /* Forzar color específico para logos que no son imágenes */
+        .brands-row .brand-logo:not(.brand-logo--img),
+        .brands-row .brand-logo:not(.brand-logo--img) svg,
+        .brands-row .brand-logo:not(.brand-logo--img) path,
+        .brands-row .brand-logo:not(.brand-logo--img) polygon,
+        .brands-row .brand-logo:not(.brand-logo--img) g,
+        .brands-row .brand-logo:not(.brand-logo--img) circle {
+          color: #cbd5e1 !important;
+          fill: currentColor !important;
+          stroke: none !important;
+          display: block !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+
+        /* Para imágenes SVG, mantener el color original del SVG */
+        .brands-row .brand-logo--img {
+          display: block !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+      `}</style>
     </section>
   );
 }
