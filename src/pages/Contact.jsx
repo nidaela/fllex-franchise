@@ -11,7 +11,7 @@ const Chip = ({ children }) => (
 const PrimaryBtn = ({ children, href = "#contact-form" }) => (
   <a
     href={href}
-    className="inline-flex items-center rounded-xl bg-black px-4 py-2 text-white text-sm font-semibold"
+    className="inline-flex items-center rounded-xl bg-[#B0CD01] text-black px-4 py-2 text-sm font-semibold hover:bg-[#9BB300] active:bg-[#9BB300] focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)]"
   >
     {children}
   </a>

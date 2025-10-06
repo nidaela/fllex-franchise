@@ -91,7 +91,7 @@ export default function Revenues() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href="/contact"
-                  className="rounded-xl bg-black px-4 py-2 text-white text-sm font-semibold"
+                  className="rounded-xl bg-[#B0CD01] text-black px-4 py-2 text-sm font-semibold hover:bg-[#9BB300] active:bg-[#9BB300] focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)]"
                 >
                   Book a demo
                 </a>
@@ -259,7 +259,7 @@ export default function Revenues() {
             <div className="mt-5 flex justify-center gap-3">
               <a
                 href="/contact"
-                className="rounded-xl bg-black px-4 py-2 text-white text-sm font-semibold"
+                className="rounded-xl bg-[#B0CD01] text-black px-4 py-2 text-sm font-semibold hover:bg-[#9BB300] active:bg-[#9BB300] focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)]"
               >
                 Book a demo
               </a>

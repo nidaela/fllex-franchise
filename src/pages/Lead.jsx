@@ -33,7 +33,7 @@ const Textarea = props => (
 const Primary = ({ children, className = "", ...rest }) => (
   <button
     {...rest}
-    className={`inline-flex items-center justify-center rounded-xl bg-black px-4 py-2 text-sm font-semibold text-white hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-slate-200 ${className}`}
+    className={`inline-flex items-center justify-center rounded-xl bg-[#B0CD01] text-black px-4 py-2 text-sm font-semibold hover:bg-[#9BB300] active:bg-[#9BB300] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)] ${className}`}
   >
     {children}
   </button>
@@ -48,7 +48,10 @@ const Ghost = ({ children, className = "", ...rest }) => (
 );
 const Step = ({ n, title, text }) => (
   <div className="flex gap-3">
-    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white text-xs font-bold">
+    <div
+      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B0CD01] text-black text-xs font-bold ring-1 ring-black/10"
+      aria-label={`Step ${n}`}
+    >
       {n}
     </div>
     <div>

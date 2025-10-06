@@ -18,7 +18,7 @@ const Card = ({ className = "", children }) => (
 const Primary = ({ href = "#", children }) => (
   <a
     href={href}
-    className="inline-flex items-center justify-center rounded-xl bg-black px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95 focus:outline-none focus:ring-4 focus:ring-slate-200"
+    className="inline-flex items-center justify-center rounded-xl bg-[#B0CD01] text-black px-5 py-2.5 text-sm font-semibold hover:bg-[#9BB300] active:bg-[#9BB300] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)]"
   >
     {children}
   </a>
@@ -144,8 +144,8 @@ export default function GetMobiLandingRestyled() {
                 px-6 py-3
                 text-[clamp(0.95rem,1.2vw,1rem)]
                 font-semibold
-                bg-slate-900 text-white hover:bg-slate-800 focus:outline-none
-                focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-black
+                bg-[#B0CD01] text-black hover:bg-[#9BB300] active:bg-[#9BB300] focus:outline-none
+                focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)]
                 transition
               "
               aria-label="Book a demo"

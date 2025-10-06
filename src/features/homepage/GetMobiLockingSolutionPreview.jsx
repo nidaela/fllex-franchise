@@ -92,7 +92,7 @@ export default function GetMobiLockingSolutionPreview() {
                 <div className="mt-5 flex flex-wrap items-center gap-4 mb-8">
                   <a
                     href="/lead-form"
-                    className="inline-flex items-center rounded-xl px-5 py-2.5 text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/60 focus-visible:ring-offset-2"
+                    className="inline-flex items-center rounded-xl px-5 py-2.5 text-sm font-semibold bg-[#B0CD01] text-black hover:bg-[#9BB300] active:bg-[#9BB300] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)]"
                     aria-label="Book a demo"
                   >
                     Book a demo
@@ -257,7 +257,7 @@ export default function GetMobiLockingSolutionPreview() {
             <div className="mt-6 grid gap-6 md:grid-cols-3">
               <div className="md:col-span-2">
                 <div className="flex gap-2">
-                  <button className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white">
+                  <button className="rounded-xl bg-[#B0CD01] text-black px-4 py-2 text-sm font-semibold hover:bg-[#9BB300] active:bg-[#9BB300] focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)]">
                     Leave a message
                   </button>
                   <button className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">
@@ -299,7 +299,7 @@ export default function GetMobiLockingSolutionPreview() {
                     className="h-28 rounded-xl border border-slate-300 px-3 py-2 md:col-span-2"
                   />
                 </div>
-                <button className="mt-4 w-full md:w-auto rounded-xl bg-black px-5 py-2 text-white text-sm font-semibold">
+                <button className="mt-4 w-full md:w-auto rounded-xl bg-[#B0CD01] text-black px-5 py-2 text-sm font-semibold hover:bg-[#9BB300] active:bg-[#9BB300] focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)]">
                   Send message
                 </button>
               </div>

@@ -23,6 +23,11 @@ export default {
       colors: {
         ink: "#0F172A",
         accent: "#0EA5E9",
+        "gm-lime": {
+          400: "#9BB300",
+          500: "#B0CD01",
+          600: "#9BB300",
+        },
       },
       borderRadius: {
         xl2: "1rem",

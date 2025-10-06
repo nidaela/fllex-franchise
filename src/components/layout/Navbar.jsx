@@ -95,7 +95,7 @@ export default function Navbar() {
           {/* CTA */}
           <NavLink
             to="/contact"
-            className="hidden lg:inline-flex items-center justify-center rounded-xl bg-black px-4 py-2 text-sm font-semibold text-white hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-opacity min-h-[44px]"
+            className="hidden lg:inline-flex items-center justify-center rounded-xl bg-[#B0CD01] text-black px-4 py-2 text-sm font-semibold hover:bg-[#9BB300] active:bg-[#9BB300] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)] transition-colors min-h-[44px]"
             aria-label="Book a demo"
           >
             Book a demo
@@ -175,7 +175,7 @@ export default function Navbar() {
             <NavLink
               to="/contact"
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-2 text-sm font-semibold text-white bg-black hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black transition-opacity min-h-[44px] inline-flex items-center no-underline"
+              className="block rounded-lg px-3 py-2 text-sm font-semibold text-black bg-[#B0CD01] hover:bg-[#9BB300] active:bg-[#9BB300] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#B0CD01]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white shadow-[0_1px_0_rgba(0,0,0,0.04)] transition-colors min-h-[44px] inline-flex items-center no-underline"
               aria-label="Book a demo"
             >
               Book a demo
