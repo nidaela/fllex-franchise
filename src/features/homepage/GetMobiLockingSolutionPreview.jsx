@@ -4,13 +4,6 @@ import Container from "@/components/ui/Container";
 // Tailwind-only, no external deps. Drop this component into a React + Tailwind project.
 // Design goal: faithfully mirror the screenshots you shared while keeping the UI clean and responsive.
 
-const Bullet = ({ children }) => (
-  <li className="flex items-start gap-2">
-    <span className="mt-1">✓</span>
-    <span>{children}</span>
-  </li>
-);
-
 const Card = ({ children, className = "" }) => (
   <div className={`rounded-2xl border border-slate-200 bg-white shadow-card ${className}`}>
     {children}
@@ -21,18 +14,6 @@ const Pill = ({ children }) => (
   <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
     {children}
   </span>
-);
-
-const UseCaseCard = ({ title, bullets }) => (
-  <Card className="p-6">
-    <div className="text-slate-900 font-semibold">{title}</div>
-    <ul className="mt-3 space-y-2 text-sm text-slate-700">
-      {bullets.map((b, i) => (
-        <Bullet key={i}>{b}</Bullet>
-      ))}
-    </ul>
-    <button className="mt-4 text-sm font-medium underline">Talk to sales</button>
-  </Card>
 );
 
 const AudienceResult = ({ title, problem, solution, badge }) => (
@@ -203,6 +184,56 @@ export default function GetMobiLockingSolutionPreview() {
         </Container>
       </section>
 
+      {/* Results by Audience */}
+      <section id="results" className="mt-16 md:mt-20 pb-12">
+        <Container>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
+            Results by Audience
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Outcomes from pilots and implementations – numbers vary by market and underwriting.
+          </p>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            <AudienceResult
+              title="Retailers: Instant POS Financing"
+              problem="High abandonment at checkout."
+              solution="Seamless lock enrollment."
+              badge="+18% conversion"
+            />
+            <AudienceResult
+              title="Distributors: Inventory Risk Control"
+              problem="Theft in transit."
+              solution="End-to-end tracking and lock."
+              badge="2.8x sell-through"
+            />
+            <AudienceResult
+              title="Microfinance: Collection Efficiency"
+              problem="Slow recoveries."
+              solution="Nudge notifications via lock screen."
+              badge="-34% NPL"
+            />
+            <AudienceResult
+              title="Banks: Default Mitigation"
+              problem="Rising bad debt."
+              solution="Remote asset recovery."
+              badge="-32% defaults"
+            />
+            <AudienceResult
+              title="BNPL Providers: User Retention"
+              problem="Churn on missed payments."
+              solution="Graduated engagement."
+              badge="74% on-time"
+            />
+            <AudienceResult
+              title="Telcos: Device Leasing"
+              problem="Post-contract risks."
+              solution="Automated compliance locks."
+              badge="1.5x retention"
+            />
+          </div>
+        </Container>
+      </section>
+
       {/* Growth + Compliance sections */}
       <section className="pb-8">
         <Container>
@@ -285,92 +316,6 @@ export default function GetMobiLockingSolutionPreview() {
                 </div>
               </div>
             </Card>
-          </div>
-        </Container>
-      </section>
-
-      {/* Use cases */}
-      <section id="use-cases" className="pb-10">
-        <Container>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">Use cases</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Pick your path. Our platform adapts to your workflow and stack.
-          </p>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <UseCaseCard
-              title="For device financing and lending"
-              bullets={[
-                "Lower default risk with device-as-collateral control",
-                "Automated reminders and friendly nudges for on-time payments",
-                "Offer more competitive rates with stronger cash flow",
-              ]}
-            />
-            <UseCaseCard
-              title="For retailers and carriers"
-              bullets={[
-                "Approve more customers while protecting margins",
-                "Reduce losses and chargebacks with payment compliance",
-                "Grow repeat sales via loyalty and upsell programs",
-              ]}
-            />
-            <UseCaseCard
-              title="Corporate device fleet management"
-              bullets={[
-                "Stop chip swapping and unauthorized SIM changes",
-                "Lost mode, geofence, and whitelist apps to prevent misuse",
-                "Full visibility across BYOD and company-owned devices",
-              ]}
-            />
-          </div>
-        </Container>
-      </section>
-
-      {/* Results by Audience */}
-      <section id="results" className="pb-12">
-        <Container>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
-            Results by Audience
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Outcomes from pilots and implementations – numbers vary by market and underwriting.
-          </p>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            <AudienceResult
-              title="Retailers: Instant POS Financing"
-              problem="High abandonment at checkout."
-              solution="Seamless lock enrollment."
-              badge="+18% conversion"
-            />
-            <AudienceResult
-              title="Distributors: Inventory Risk Control"
-              problem="Theft in transit."
-              solution="End-to-end tracking and lock."
-              badge="2.8x sell-through"
-            />
-            <AudienceResult
-              title="Microfinance: Collection Efficiency"
-              problem="Slow recoveries."
-              solution="Nudge notifications via lock screen."
-              badge="-34% NPL"
-            />
-            <AudienceResult
-              title="Banks: Default Mitigation"
-              problem="Rising bad debt."
-              solution="Remote asset recovery."
-              badge="-32% defaults"
-            />
-            <AudienceResult
-              title="BNPL Providers: User Retention"
-              problem="Churn on missed payments."
-              solution="Graduated engagement."
-              badge="74% on-time"
-            />
-            <AudienceResult
-              title="Telcos: Device Leasing"
-              problem="Post-contract risks."
-              solution="Automated compliance locks."
-              badge="1.5x retention"
-            />
           </div>
         </Container>
       </section>
