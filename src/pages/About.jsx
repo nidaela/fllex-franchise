@@ -130,6 +130,8 @@ const teamMembers = [
 ];
 
 export default function About() {
+  const SHOW_TEAM = false;
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       {/* HERO */}
@@ -282,26 +284,28 @@ export default function About() {
       </section>
 
       {/* TEAM */}
-      <section className="py-6">
-        <Container>
-          <Card className="p-6 md:p-8">
-            <h3 className="text-3xl font-extrabold text-slate-900">Our team</h3>
-            <p className="mt-1 text-slate-600">People who build and operate the platform.</p>
-            <div className="mt-6 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-              {teamMembers.map(member => (
-                <TeamCard
-                  key={member.name}
-                  name={member.name}
-                  role={member.role}
-                  bio={member.bio}
-                  photo={member.photo}
-                  linkedin={member.linkedin}
-                />
-              ))}
-            </div>
-          </Card>
-        </Container>
-      </section>
+      {SHOW_TEAM && (
+        <section className="py-6">
+          <Container>
+            <Card className="p-6 md:p-8">
+              <h3 className="text-3xl font-extrabold text-slate-900">Our team</h3>
+              <p className="mt-1 text-slate-600">People who build and operate the platform.</p>
+              <div className="mt-6 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                {teamMembers.map(member => (
+                  <TeamCard
+                    key={member.name}
+                    name={member.name}
+                    role={member.role}
+                    bio={member.bio}
+                    photo={member.photo}
+                    linkedin={member.linkedin}
+                  />
+                ))}
+              </div>
+            </Card>
+          </Container>
+        </section>
+      )}
     </div>
   );
 }
